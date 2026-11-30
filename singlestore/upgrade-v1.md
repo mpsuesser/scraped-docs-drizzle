@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/singlestore/upgrade-v1
 title: "Upgrade V1"
 description: ""
-access_date: 2026-11-17T09:26:36.772Z
-current_date: 2026-11-17T09:26:36.772Z
+access_date: 2026-11-30T10:14:31.493Z
+current_date: 2026-11-30T10:14:31.493Z
 ---
 
 ## Upgrading to Drizzle v1
@@ -58,7 +58,7 @@ The SQL is preserved, snapshots move to a DDL-based format and `meta/_journal.js
 
 See the [v3 migration folder discussion](https://github.com/drizzle-team/drizzle-orm/discussions/2832) for the design and background.
 
-For PostgreSQL, `up` also converts older snapshots to format 9. The first snapshot contains the full schema and later snapshots store diffs. Keep the entire snapshot chain.
+For PostgreSQL, `up` also upgrades older snapshots in projects that already use the v1 migration folder layout. The first snapshot contains the full schema and later snapshots store diffs. Keep the entire snapshot chain.
 
 If conversion reports missing SQL files or snapshots, restore them from Git instead of deleting applied migrations.
 

@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/indexes-constraints
 title: "Indexes Constraints"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-11-30T10:14:31.493Z
+current_date: 2026-11-30T10:14:31.493Z
 ---
 
 ## Indexes & Constraints
@@ -360,21 +360,18 @@ Drizzle ORM provides a set of params for index creation:
 // \`.on()\`
 index('name')
   .on(table.column1.asc(), table.column2.nullsFirst(), ...)
-  .concurrently()
   .where(sql\`\`)
   .with({ fillfactor: '70' })
 
 // \`.onOnly()\`
 index('name')
   .onOnly(table.column1.asc(), table.column2.nullsFirst(), ...)
-  .concurrently()
   .where(sql\`\`)
   .with({ fillfactor: '70' })
 
 // Second Example, with \`.using()\`
 index('name')
   .using('btree', table.column1.asc(), sql\`lower(${table.column2})\`, table.column1.op('text_ops'))
-  .concurrently()
   .where(sql\`\`) // sql expression
   .with({ fillfactor: '70' })
 ```

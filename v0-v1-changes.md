@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/v0-v1-changes
 title: "V0 V1 Changes"
 description: ""
-access_date: 2026-10-31T11:01:52.587Z
-current_date: 2026-10-31T11:01:52.587Z
+access_date: 2026-11-30T10:14:31.493Z
+current_date: 2026-11-30T10:14:31.493Z
 ---
 
 ## Changes in v1
@@ -158,6 +158,10 @@ const columns = getColumns(users);
 These changes eliminate potential Git conflicts with the journal file and simplify the process of dropping or fixing conflicted migrations
 
 Read more on how to upgrade [here](upgrade-v1.md)
+
+#### .concurrently() removed from PostgreSQL indexes
+
+If your schema uses `.concurrently()` on an index, remove the call before generating another migration. `drizzle-kit up` converts format 9 snapshots from earlier v1 prereleases to format 10, removing `concurrently` from the index metadata while preserving the migration SQL.
 
 #### schemaFilter default behavior changed
 
