@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/sqlite/upgrade-v1
 title: "Upgrade V1"
 description: ""
-access_date: 2026-11-17T09:26:36.772Z
-current_date: 2026-11-17T09:26:36.772Z
+access_date: 2026-11-30T10:30:10.817Z
+current_date: 2026-11-30T10:30:10.817Z
 ---
 
 ## Upgrading to Drizzle v1
@@ -21,6 +21,8 @@ Upgrade this project to Drizzle v1 using drizzle-orm@rc and drizzle-kit@rc. Fetc
 [Read upgrade instructions](https://orm.drizzle.team/agent-upgrade/v1/prompt.md)
 
 ## 1\. Update your packages
+
+`drizzle-orm` and `drizzle-kit` are published as ES modules only. If you use Node.js, both packages require `^20.19.0 || >=22.12.0`.
 
 Back up your database and migration files before converting the history.
 
