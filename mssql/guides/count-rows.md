@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/mssql/guides/count-rows
 title: "Count Rows"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-01T11:15:46.415Z
+current_date: 2026-12-01T11:15:46.415Z
 ---
 
 ## Count rows
@@ -26,7 +26,7 @@ This guide assumes familiarity with:
 - [Aggregations](../../select.md#aggregations) and [Aggregation helpers](../../select.md#aggregations-helpers)
 - [Joins](../../joins.md)
 
-To count all rows in table you can use `count()` function or `sql` operator like below:
+Use `await db.$count(products)` for a standalone total. To include the count in a `SELECT`, use the `count()` helper:
 
 index.ts
 
@@ -68,16 +68,16 @@ type Result = {
 select count("discount") from products;
 ```
 
-Drizzle has simple and flexible API, which lets you create your custom solutions. In PostgreSQL, MySQL and Cockroach `count()` function returns bigint, which is interpreted as string by their drivers, so it should be casted to integer:
+PostgreSQL, MySQL, and CockroachDB return SQL `count()` as a `bigint`. Some drivers return that value as a string in JavaScript. In the example below, `CAST` changes the result type in SQL. `.mapWith(Number)` converts the value returned by the driver to a JavaScript `number`.
 
 ```ts
 import { AnyColumn, sql } from 'drizzle-orm';
 
 const customCount = (column?: AnyColumn) => {
   if (column) {
-    return sql<number>\`cast(count(${column}) as integer)\`; // In MySQL cast to unsigned integer
+    return sql\`cast(count(${column}) as integer)\`.mapWith(Number); // In MySQL cast to unsigned integer
   } else {
-    return sql<number>\`cast(count(*) as integer)\`; // In MySQL cast to unsigned integer
+    return sql\`cast(count(*) as integer)\`.mapWith(Number); // In MySQL cast to unsigned integer
   }
 };
 
@@ -89,13 +89,13 @@ select cast(count(*) as integer) from products;
 select cast(count("discount") as integer) from products;
 ```
 
-In SQLite and MSSQL, `count()` result returns as integer.
+In SQLite and MSSQL, SQL `count()` returns an integer. Some SQLite drivers read it as a JavaScript `bigint`. Use `.mapWith(Number)` to get a `number`:
 
 ```ts
 import { sql } from 'drizzle-orm';
 
-await db.select({ count: sql<number>\`count(*)\` }).from(products);
-await db.select({ count: sql<number>\`count(${products.discount})\` }).from(products);
+await db.select({ count: sql\`count(*)\`.mapWith(Number) }).from(products);
+await db.select({ count: sql\`count(${products.discount})\`.mapWith(Number) }).from(products);
 ```
 ```sql
 select count(*) from products;

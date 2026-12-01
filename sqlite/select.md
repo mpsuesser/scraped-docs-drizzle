@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/sqlite/select
 title: "Select"
 description: ""
-access_date: 2026-11-16T21:15:01.494Z
-current_date: 2026-11-16T21:15:01.494Z
+access_date: 2026-12-01T11:15:46.415Z
+current_date: 2026-12-01T11:15:46.415Z
 ---
 
 ## SQL Select
@@ -132,12 +132,14 @@ Powered by TypeScript, Drizzle APIs let you build your select queries in a varie
 
 Sneak peek of advanced partial select, for more detailed advanced usage examples - see our [dedicated guide](guides/include-or-exclude-columns.md).
 
+Some SQLite drivers return `length()` as a `bigint`. In the first example, `.mapWith(Number)` converts it to a `number`.
+
 ```ts
 import { getColumns, sql } from 'drizzle-orm';
 
 await db.select({
     ...getColumns(posts),
-    titleLength: sql<number>\`length(${posts.title})\`,
+    titleLength: sql\`length(${posts.title})\`.mapWith(Number),
   }).from(posts);
 ```
 
@@ -408,37 +410,35 @@ select "users"."id", "users"."name", "users"."age", "sq"."id", "sq"."name", "sq"
 With Drizzle, you can do aggregations using functions like `sum`, `count`, `avg`, etc. by grouping and filtering with `.groupBy()` and `.having()` respectfully, same as you would do in raw SQL:
 
 ```typescript
-import { gt, sql } from "drizzle-orm";
+import { count, gt } from "drizzle-orm";
 
 await db.select({
   age: users.age,
-  count: sql<number>\`cast(count(${users.id}) as int)\`,
+  count: count(users.id),
 })
   .from(users)
   .groupBy(users.age);
 
 await db.select({
   age: users.age,
-  count: sql<number>\`cast(count(${users.id}) as int)\`,
+  count: count(users.id),
 })
   .from(users)
   .groupBy(users.age)
   .having(({ count }) => gt(count, 1));
 ```
 ```sql
-select "age", cast(count("id") as int)
+select "age", count("id")
   from "users"
   group by "users"."age";
 
-select "age", cast(count("id") as int)
+select "age", count("id")
   from "users"
   group by "users"."age"
-  having cast(count("users"."id") as int) > 1;
+  having count("users"."id") > 1;
 ```
 
-`cast(... as int)` keeps the selected count value typed as a number. Alternatively, you can use [`.mapWith(Number)`](sql.md#sqlmapwith) to cast the value to a number at runtime.
-
-If you need count aggregation - we recommend using our [$count](select.md#count) API
+Drizzle’s `count()` helper converts the result to a JavaScript `number`.
 
 ### Aggregations helpers
 
@@ -604,9 +604,12 @@ await db.select({
 }).from(users);
 ```
 
-A more advanced example:
+This query counts products and totals quantities and prices for each order. Orders without matching details have a count of `0` and sums of `null`.
 
 ```typescript
+import { asc, count, eq, sql } from 'drizzle-orm';
+import { integer, numeric, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+
 const orders = sqliteTable('order', {
   id: integer('id').primaryKey(),
   orderDate: integer('order_date', { mode: 'timestamp' }).notNull(),
@@ -638,9 +641,9 @@ db
     shipName: orders.shipName,
     shipCity: orders.shipCity,
     shipCountry: orders.shipCountry,
-    productsCount: sql<number>\`cast(count(${details.productId}) as int)\`,
-    quantitySum: sql<number>\`sum(${details.quantity})\`,
-    totalPrice: sql<number>\`sum(${details.quantity} * ${details.unitPrice})\`,
+    productsCount: count(details.productId),
+    quantitySum: sql\`sum(${details.quantity})\`.mapWith(Number).nullable(),
+    totalPrice: sql\`sum(${details.quantity} * ${details.unitPrice})\`.mapWith(Number).nullable(),
   })
   .from(orders)
   .leftJoin(details, eq(orders.id, details.orderId))
