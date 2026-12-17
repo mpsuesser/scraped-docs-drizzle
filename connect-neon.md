@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/connect-neon
 title: "Connect Neon"
 description: ""
-access_date: 2026-12-17T09:36:01.084Z
-current_date: 2026-12-17T09:36:01.084Z
+access_date: 2026-12-17T10:27:15.995Z
+current_date: 2026-12-17T10:27:15.995Z
 ---
 
 ## Drizzle <> Neon Postgres
@@ -20,11 +20,7 @@ Drizzle Postgres, the driver that ships inside `drizzle-orm`, connects to Neon i
 - **WebSockets** (`drizzle-orm/postgres/neon-ws`) - a session over a WebSocket. Use it in serverless and edge functions when you need interactive transactions.
 - **TCP** (`drizzle-orm/postgres`) - a regular Postgres connection. Use it in long-running servers.
 
-You can also connect with the Neon serverless driver, `node-postgres` or `postgres.js`. See [Other drivers](#other-drivers).
-
-## Drizzle Postgres driver
-
-Connect to Neon over HTTP, WebSockets or TCP. The driver ships inside `drizzle-orm`, so you don’t install `@neondatabase/serverless`.
+You can also connect with the [Neon serverless driver](#neon-serverless-driver), [`node-postgres`](#node-postgres-and-postgresjs) or [`postgres.js`](#node-postgres-and-postgresjs).
 
 #### Step 1 - Install packages
 
@@ -56,15 +52,13 @@ const result = await db.execute('select 1');
 
 Neon’s pooled connection strings have `-pooler` in the host name. Drizzle Postgres detects them and adjusts to the pooler, so you can use the pooled and the direct connection string with the same code.
 
-## Other drivers
-
 ### Neon serverless driver
 
 This guide assumes familiarity with:
 
 - Neon serverless driver - [docs](https://neon.tech/docs/serverless/serverless-driver) & [GitHub](https://github.com/neondatabase/serverless)
 
-The [Drizzle Postgres driver](#drizzle-postgres-driver) connects to Neon over HTTP and WebSockets without this package.
+Drizzle Postgres, shown at the top of this page, connects to Neon over HTTP and WebSockets without this package.
 
 The `drizzle-orm/neon-http` and `drizzle-orm/neon-serverless` drivers use the `@neondatabase/serverless` package. For an example of using Drizzle ORM with the Neon serverless driver in a Cloudflare Worker, **[see here.](http://driz.link/neon-cf-ex)**
 
@@ -101,7 +95,7 @@ const result = await db.execute('select 1');
 
 ### node-postgres and postgres.js
 
-To use Neon from a long-running server, you can also use the `node-postgres` or `postgres.js` driver, as described in Neon’s **[official Node.js docs](https://neon.tech/docs/guides/node)**. The [Drizzle Postgres driver](#drizzle-postgres-driver) connects over TCP without these packages.
+To use Neon from a long-running server, you can also use the `node-postgres` or `postgres.js` driver, as described in Neon’s **[official Node.js docs](https://neon.tech/docs/guides/node)**. Drizzle Postgres, shown at the top of this page, connects over TCP without these packages.
 
 #### Step 1 - Install packages
 

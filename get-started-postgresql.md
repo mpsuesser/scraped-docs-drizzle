@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/get-started-postgresql
 title: "Get Started Postgresql"
 description: ""
-access_date: 2026-12-17T10:04:35.755Z
-current_date: 2026-12-17T10:04:35.755Z
+access_date: 2026-12-17T10:27:15.995Z
+current_date: 2026-12-17T10:27:15.995Z
 ---
 
 ## Drizzle <> PostgreSQL
@@ -16,7 +16,7 @@ Drizzle has its own PostgreSQL driver, Drizzle Postgres. It ships inside `drizzl
 
 Drizzle Postgres pipelines queries on a connection, reuses named prepared statements and detects connection poolers. It also gives you [`db.batch()`, `db.pipeline()`, `db.parallel()`, `db.bulkInsert()` and `db.bulkUpdate()`](batch-api.md).
 
-You can still connect with `node-postgres` or `postgres.js`. See [Other drivers](#other-drivers).
+You can still connect with [`node-postgres`](#node-postgres) or [`postgres.js`](#postgresjs).
 
 #### Step 1 - Install packages
 
@@ -80,15 +80,6 @@ const db = drizzle({
 });
 ```
 
-## Other drivers
-
-You can also connect with the `node-postgres` or `postgres.js` driver. There are a few differences between them that we discovered while integrating them with the Drizzle ORM:
-
-- With `node-postgres`, you can install `pg-native` to boost the speed of both `node-postgres` and Drizzle by approximately 10%.
-- `node-postgres` supports providing type parsers on a per-query basis without globally patching things. For more details, see [Types Docs](https://node-postgres.com/features/queries#types).
-- `postgres.js` uses prepared statements by default, which you may need to opt out of. This could be a potential issue in AWS environments, among others, so please keep that in mind.
-- If there’s anything else you’d like to contribute, we’d be happy to receive your PRs [here](https://github.com/drizzle-team/drizzle-orm-docs/pulls)
-
 ### node-postgres
 
 This guide assumes familiarity with:
@@ -96,6 +87,9 @@ This guide assumes familiarity with:
 - node-postgres [basics](https://node-postgres.com/)
 
 Drizzle Postgres, shown at the top of this page, connects without the `pg` package.
+
+- You can install `pg-native` to boost the speed of both `node-postgres` and Drizzle by approximately 10%.
+- `node-postgres` supports providing type parsers on a per-query basis without globally patching things. For more details, see [Types Docs](https://node-postgres.com/features/queries#types).
 
 #### Step 1 - Install packages
 
@@ -137,6 +131,8 @@ This guide assumes familiarity with:
 - postgres.js [basics](https://github.com/porsager/postgres?tab=readme-ov-file#usage)
 
 Drizzle Postgres, shown at the top of this page, connects without the `postgres` package.
+
+`postgres.js` uses prepared statements by default, which you may need to opt out of. This could be a potential issue in AWS environments, among others, so please keep that in mind.
 
 #### Step 1 - Install packages
 

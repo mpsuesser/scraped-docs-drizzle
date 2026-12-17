@@ -2,16 +2,16 @@
 url: https://orm.drizzle.team/docs/sqlite/read-replicas
 title: "Read Replicas"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T10:27:15.995Z
+current_date: 2026-12-17T10:27:15.995Z
 ---
 
 ## Read Replicas
 
-When your project involves a set of read replica instances, and you require a convenient method for managing SELECT queries from read replicas, as well as performing create, delete, and update operations on the primary instance, you can leverage the `withReplicas()` function within Drizzle
+If your project has read replica instances, use the `withReplicas()` function. It combines the primary instance and the replica instances into one `db` instance.
 
 ```ts
-import { sql } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import { sqliteTable, int, text, withReplicas } from 'drizzle-orm/sqlite-core';
 import { createClient } from '@libsql/client';
 import { drizzle } from 'drizzle-orm/libsql';
@@ -28,24 +28,28 @@ const read2 = drizzle({ client: createClient({ url: 'DATABASE_URL', authToken: '
 const db = withReplicas(primaryDb, [read1, read2]);
 ```
 
-You can now use the `db` instance the same way you did before. Drizzle will handle the choice between read replica and the primary instance automatically
+The `db` instance sends every query to the primary instance, reads included. To send a read to a replica, use `db.$replica`. Drizzle picks a replica each time you access `db.$replica`.
 
 ```ts
-// Read from either the read1 connection or the read2 connection
+// Read from the primary instance
 await db.select().from(usersTable)
 
-// Use the primary database for the delete operation
+// Read from either the read1 connection or the read2 connection
+await db.$replica.select().from(usersTable)
+
+// Use the primary instance for the delete operation
 await db.delete(usersTable).where(eq(usersTable.id, 1))
 ```
 
-You can use the `$primary` key to force using primary instances even for read operations
+A replica can lag behind the primary instance. If a read must see a write that you just made, send the read to `db`.
 
-```ts
-// read from primary
-await db.$primary.select().from(usersTable);
-```
+`db.$replicas` holds the list of all replica instances.
 
-With Drizzle, you can also specify custom logic for choosing read replicas. You can make a weighted decision or any other custom selection method for random read replica choice. Here is an implementation example of custom logic for selecting read replicas, where the first replica has a 70% chance of being chosen, and the second replica has a 30% chance of being selected.
+IMPORTANT
+
+`db.$primary` is deprecated. It returns the primary instance, and `db` already sends every query to the primary instance.
+
+With Drizzle, you can also specify custom logic for choosing read replicas. You can make a weighted decision or any other custom selection method for random read replica choice. Drizzle calls this function each time you access `db.$replica`. Here is an implementation example of custom logic for selecting read replicas, where the first replica has a 70% chance of being chosen, and the second replica has a 30% chance of being selected.
 
 Keep in mind that you can implement any type of random selection method for read replicas
 
@@ -62,5 +66,5 @@ const db = withReplicas(primaryDb, [read1, read2], (replicas) => {
     return replicas[0]!
 });
 
-await db.select().from(usersTable)
+await db.$replica.select().from(usersTable)
 ```

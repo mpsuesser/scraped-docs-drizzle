@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/connect-supabase
 title: "Connect Supabase"
 description: ""
-access_date: 2026-12-17T09:36:01.084Z
-current_date: 2026-12-17T09:36:01.084Z
+access_date: 2026-12-17T10:27:15.995Z
+current_date: 2026-12-17T10:27:15.995Z
 ---
 
 ## Drizzle <> Supabase
@@ -17,9 +17,7 @@ According to the , Supabase is an open source Firebase alternative for building 
 
 Checkout official **[Supabase + Drizzle](https://supabase.com/docs/guides/database/drizzle)** docs.
 
-Connect with Drizzle Postgres, the driver that ships inside `drizzle-orm`. You can also use `postgres.js`, see [Other drivers](#other-drivers).
-
-## Drizzle Postgres driver
+Connect with Drizzle Postgres, the driver that ships inside `drizzle-orm`. You can also use [`postgres.js`](#postgresjs).
 
 #### Step 1 - Install packages
 
@@ -53,11 +51,9 @@ Supabase’s connection pooler (described [here](https://supabase.com/docs/guide
 
 Connect to your database using the Connection Pooler for **serverless environments**, and the Direct Connection for **long-running servers**.
 
-## Other drivers
-
 ### postgres.js
 
-The [Drizzle Postgres driver](#drizzle-postgres-driver) connects without the `postgres` package and needs no `prepare: false` for the pooler.
+Drizzle Postgres, shown at the top of this page, connects without the `postgres` package and needs no `prepare: false` for the pooler.
 
 #### Step 1 - Install packages
 

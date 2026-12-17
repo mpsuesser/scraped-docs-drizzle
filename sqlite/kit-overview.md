@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/sqlite/kit-overview
 title: "Kit Overview"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T10:27:15.995Z
+current_date: 2026-12-17T10:27:15.995Z
 ---
 
 ## Migrations with Drizzle Kit
@@ -18,7 +18,7 @@ This guide assumes familiarity with:
 **Drizzle Kit** is a CLI tool for managing SQL database migrations with Drizzle.
 
 ```shell
-npm i -D drizzle-kit
+npm i -D drizzle-kit@rc
 ```
 
 IMPORTANT

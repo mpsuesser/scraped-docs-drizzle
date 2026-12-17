@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/seed-overview
 title: "Seed Overview"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T10:27:15.995Z
+current_date: 2026-12-17T10:27:15.995Z
 ---
 
 ## Drizzle Seed
@@ -29,7 +29,7 @@ With drizzle-seed, you get the best of both worlds: the ability to generate real
 ## Installation
 
 ```shell
-npm i drizzle-seed
+npm i drizzle-seed@rc
 ```
 
 ## Basic Usage

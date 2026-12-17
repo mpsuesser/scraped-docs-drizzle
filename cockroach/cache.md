@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/cockroach/cache
 title: "Cache"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T10:27:15.995Z
+current_date: 2026-12-17T10:27:15.995Z
 ---
 
 ## Cache
@@ -334,6 +334,6 @@ await db.transaction(async (tx) => {
 
 - Using cache with Drizzle Relational Queries
 ```ts
-await db._query.users.findMany();
+await db.query.users.findMany();
 ```
 - Using cache with views

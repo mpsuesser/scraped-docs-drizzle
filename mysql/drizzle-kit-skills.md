@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/mysql/drizzle-kit-skills
 title: "Drizzle Kit Skills"
 description: ""
-access_date: 2026-11-12T09:01:42.866Z
-current_date: 2026-11-12T09:01:42.866Z
+access_date: 2026-12-17T10:27:15.995Z
+current_date: 2026-12-17T10:27:15.995Z
 ---
 
 ## Drizzle agent skills
@@ -31,7 +31,14 @@ You can use the skill with the [MCP server](../drizzle-kit-mcp.md), the CLI or t
 	```shell
 	npx --no-install drizzle-kit skills
 	```
-	Choose your agent and installation scope when prompted. Installation needs network access to run `skills@latest`, but the Drizzle instructions come from your project’s installed Drizzle Kit.
+	With pnpm 12.11 or later, you can approve the skill instead of running the skills command:
+	```shell
+	pnpm approve drizzle-kit
+	```
+	pnpm links the skill into the agent directories of your workspace root, such as `.claude/skills`. If there is no agent directory yet, create one and run `pnpm install`. See [agent skills in pnpm](https://pnpm.io/agent-skills).
+	IMPORTANT
+	Use one of the two methods. If you use both, your agent gets two copies of the skill. To switch to pnpm, first run `pnpm dlx skills@latest remove drizzle` in the directory where you ran the skills command.
+	If you run the skills command, choose your agent and installation scope when prompted. Installation needs network access to run `skills@latest`, but the Drizzle instructions come from your project’s installed Drizzle Kit.
 3. ### Ask your agent to use the Drizzle skill
 	Use your agent’s skill picker or ask it to load the `drizzle` skill. For example:
 	```text
@@ -43,6 +50,6 @@ You can use the skill with the [MCP server](../drizzle-kit-mcp.md), the CLI or t
 
 ## Keep the installed instructions current
 
-After updating Drizzle Kit, rerun the [installation command](#install-the-skill-from-your-projects-drizzle-kit) to refresh the skill.
+After updating Drizzle Kit, rerun the [installation command](#install-the-skill-from-your-projects-drizzle-kit) to refresh the skill. If pnpm links the skill, it updates together with Drizzle Kit.
 
 See the [skill source and topic files](https://github.com/drizzle-team/drizzle-orm/blob/beta/drizzle-kit/skills/drizzle/SKILL.md) for the full instructions.

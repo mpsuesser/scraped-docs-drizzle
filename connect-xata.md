@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/connect-xata
 title: "Connect Xata"
 description: ""
-access_date: 2026-12-17T09:36:01.084Z
-current_date: 2026-12-17T09:36:01.084Z
+access_date: 2026-12-17T10:27:15.995Z
+current_date: 2026-12-17T10:27:15.995Z
 ---
 
 ## Drizzle <> Xata
@@ -17,9 +17,7 @@ This guide assumes familiarity with:
 
 Checkout official **[Xata + Drizzle](https://xata.io/documentation/quickstarts/drizzle)** docs.
 
-Connect with Drizzle Postgres, the driver that ships inside `drizzle-orm`. You can also use `postgres.js`, see [Other drivers](#other-drivers).
-
-## Drizzle Postgres driver
+Connect with Drizzle Postgres, the driver that ships inside `drizzle-orm`. You can also use [`postgres.js`](#postgresjs).
 
 #### Step 1 - Install packages
 
@@ -49,11 +47,9 @@ const db = drizzle({ client: pool });
 const allUsers = await db.select().from(...);
 ```
 
-## Other drivers
-
 ### postgres.js
 
-The [Drizzle Postgres driver](#drizzle-postgres-driver) connects without the `postgres` package.
+Drizzle Postgres, shown at the top of this page, connects without the `postgres` package.
 
 #### Step 1 - Install packages
 

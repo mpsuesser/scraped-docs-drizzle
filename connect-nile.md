@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/connect-nile
 title: "Connect Nile"
 description: ""
-access_date: 2026-12-17T09:36:01.084Z
-current_date: 2026-12-17T09:36:01.084Z
+access_date: 2026-12-17T10:27:15.995Z
+current_date: 2026-12-17T10:27:15.995Z
 ---
 
 ## Drizzle <> Nile
@@ -18,9 +18,7 @@ According to the **[official website](https://thenile.dev/)**, Nile is PostgreSQ
 
 Checkout official **[Nile + Drizzle Quickstart](https://www.thenile.dev/docs/getting-started/languages/drizzle)** and **[Migration](https://www.thenile.dev/docs/getting-started/schema_migrations/drizzle)** docs.
 
-You can use Nile with any of Drizzle’s Postgres drivers. The examples below use Drizzle Postgres, the driver that ships inside `drizzle-orm`. For `node-postgres`, see [Other drivers](#other-drivers).
-
-## Drizzle Postgres driver
+You can use Nile with any of Drizzle’s Postgres drivers. The examples below use Drizzle Postgres, the driver that ships inside `drizzle-orm`. You can also use [`node-postgres`](#node-postgres).
 
 #### Step 1 - Install packages
 
@@ -138,11 +136,9 @@ app.get("/api/tenants/:tenantId/todos", async (c) => {
 });
 ```
 
-## Other drivers
-
 ### node-postgres
 
-The [Drizzle Postgres driver](#drizzle-postgres-driver) connects without the `pg` package.
+Drizzle Postgres, shown at the top of this page, connects without the `pg` package.
 
 #### Step 1 - Install packages
 

@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/connect-pglite
 title: "Connect Pglite"
 description: ""
-access_date: 2026-12-17T09:36:01.084Z
-current_date: 2026-12-17T09:36:01.084Z
+access_date: 2026-12-17T10:27:15.995Z
+current_date: 2026-12-17T10:27:15.995Z
 ---
 
 ## Drizzle <> PGlite
@@ -20,9 +20,7 @@ It can be used as an ephemeral in-memory database, or with persistence either to
 
 Unlike previous “Postgres in the browser” projects, PGlite does not use a Linux virtual machine - it is simply Postgres in WASM.
 
-Connect with Drizzle Postgres, the driver that ships inside `drizzle-orm`. It runs over PGlite with named statements and pipelining, and gives you [`db.batch()`, `db.pipeline()`, `db.bulkInsert()` and `db.bulkUpdate()`](batch-api.md). You can also use the `drizzle-orm/pglite` driver, see [Other drivers](#other-drivers).
-
-## Drizzle Postgres driver
+Connect with Drizzle Postgres, the driver that ships inside `drizzle-orm`. It runs over PGlite with named statements and pipelining, and gives you [`db.batch()`, `db.pipeline()`, `db.bulkInsert()` and `db.bulkUpdate()`](batch-api.md). You can also use the [`drizzle-orm/pglite`](#drizzle-ormpglite) driver.
 
 Run PGlite in process with `drizzle-orm/postgres/pglite`, in memory or in a directory.
 
@@ -57,11 +55,9 @@ await db.select().from(users);
 
 Drizzle leaves your instance open when you close `db.$client`.
 
-## Other drivers
-
 ### drizzle-orm/pglite
 
-The [Drizzle Postgres driver](#drizzle-postgres-driver) also runs over PGlite, with named statements, pipelining and the batch API.
+Drizzle Postgres, shown at the top of this page, also runs over PGlite, with named statements, pipelining and the batch API.
 
 #### Step 1 - Install packages
 
