@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/cockroach/drizzle-kit-pull
 title: "Drizzle Kit Pull"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T17:53:57.550Z
+current_date: 2026-12-17T17:53:57.550Z
 ---
 
 ## drizzle-kit pull
@@ -162,4 +162,4 @@ npx drizzle-kit pull --dialect=cockroach --driver=pglite url=database/
 npx drizzle-kit pull --dialect=cockroach --tablesFilter=‘user*’ url=postgresql://user:password@host:port/dbname
 ```
 
-![](https://orm.drizzle.team/_astro/introspect_mysql.Hk8acObY_Z20dDww.webp)
+![](https://orm.drizzle.team/_astro/introspect_mysql.Hk8acObY_noYAb.webp)
