@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/mysql/tutorials/railway-postgres-tailscale-legacy
 title: "Railway Postgres Tailscale Legacy"
 description: ""
-access_date: 2026-09-17T14:33:08.314Z
-current_date: 2026-09-17T14:33:08.314Z
+access_date: 2026-12-17T17:47:51.826Z
+current_date: 2026-12-17T17:47:51.826Z
 ---
 
 ## Connect Drizzle Kit to a private Railway database with Tailscale \[OUTDATED\]
@@ -32,7 +32,7 @@ Railway gives every service a private domain that ends in `.railway.internal`. T
 
 The Tailscale Forwarder solves that from both sides. It runs as a service in the same Railway project, so it resolves the private domains. It also joins your tailnet as a machine, so your own devices reach it by its tailnet name. Traffic goes from `drizzle-kit` over the tailnet to the forwarder, and from the forwarder to the database over Railway’s private network.
 
-![](https://orm.drizzle.team/_astro/railway-postgres-tailscale-diagram-light.5GKar08z_Z2p4nFL.webp) ![](https://orm.drizzle.team/_astro/railway-postgres-tailscale-diagram-dark.BgsFEVKQ_200Dfn.webp)
+![](https://orm.drizzle.team/_astro/railway-postgres-tailscale-diagram-light.5GKar08z_1YvqUU.webp) ![](https://orm.drizzle.team/_astro/railway-postgres-tailscale-diagram-dark.BgsFEVKQ_2fbu0H.webp)
 
 ## Set up the Railway project
 
@@ -40,19 +40,19 @@ The Tailscale Forwarder solves that from both sides. It runs as a service in the
 
 Log in to your [Railway dashboard](https://railway.app/dashboard) and click the `New Project` button.
 
-![](https://orm.drizzle.team/_astro/railway-create-service-menu.CGwVzlVj_ZHpEVP.webp)
+![](https://orm.drizzle.team/_astro/railway-create-service-menu.CGwVzlVj_21JTVM.webp)
 
 #### Provision a PostgreSQL database
 
 On the project canvas, click the `New` button in the top right corner and select `Database` → `PostgreSQL`. You can also use the command palette ( ⌘ K Ctrl K ) and search for PostgreSQL.
 
-![](https://orm.drizzle.team/_astro/railway-select-postgres.CyJphHAC_ZIczs6.webp)
+![](https://orm.drizzle.team/_astro/railway-select-postgres.CyJphHAC_Z10lpRL.webp)
 
 #### Keep the database on the private network
 
 Click on the PostgreSQL service, go to the `Settings` tab, and find the `Networking` section. Verify that public access is disabled. Under `Private Networking` you will see the private domain of the service, for example `postgres.railway.internal`. The forwarder will use that domain.
 
-![](https://orm.drizzle.team/_astro/railway-postgres-private-networking.2NwPiIFJ_Z1WT18O.webp)
+![](https://orm.drizzle.team/_astro/railway-postgres-private-networking.2NwPiIFJ_Z2hWupC.webp)
 
 ## Add the database to your tailnet
 
@@ -62,17 +62,17 @@ Open the [DNS page](https://login.tailscale.com/admin/dns) in the Tailscale admi
 
 MagicDNS gives the forwarder a stable machine name, which the database connection needs. HTTPS certificates are not needed for the database connection, but they are needed to open a database UI over the forwarder, and both settings live on this page.
 
-![](https://orm.drizzle.team/_astro/tailscale-dns-magicdns-https.B7RbkVw2_pKPF8.webp)
+![](https://orm.drizzle.team/_astro/tailscale-dns-magicdns-https.B7RbkVw2_Lxdbt.webp)
 
 #### Create a reusable auth key
 
 Go to the [Keys page](https://login.tailscale.com/admin/settings/keys) in the settings menu and click `Generate auth key`. Add a description and turn on `Reusable`. Leave the other settings as they are. A reusable key lets the forwarder register itself again when it starts without existing state.
 
-![](https://orm.drizzle.team/_astro/tailscale-generate-auth-key.CXe6lSd__ZqEHR4.webp)
+![](https://orm.drizzle.team/_astro/tailscale-generate-auth-key.CXe6lSd__Z1X7kJM.webp)
 
 Click `Generate key`. Copy the key now, because the admin console shows it only once.
 
-![](https://orm.drizzle.team/_astro/tailscale-auth-key-created.3CktNE2S_Z1aH9cK.webp)
+![](https://orm.drizzle.team/_astro/tailscale-auth-key-created.3CktNE2S_Z13ERkn.webp)
 
 #### Deploy the Tailscale Forwarder
 
@@ -90,7 +90,7 @@ Paste your auth key into `TS_AUTHKEY`. Then set `CONNECTION_MAPPING_01` to the d
 
 This forwards port `5432` on the forwarder to your database.
 
-![](https://orm.drizzle.team/_astro/railway-tailscale-forwarder-template-config.Dtw36ieS_Z2w6GtM.webp)
+![](https://orm.drizzle.team/_astro/railway-tailscale-forwarder-template-config.Dtw36ieS_1wrnNb.webp)
 
 The template setup screen shows only the variables the template declares, and you cannot add new ones there. `CONNECTION_MAPPING_01` is the only mapping you can set now. You add further mappings on the service itself, after it exists.
 
@@ -104,7 +104,7 @@ Open the `Deployments` tab and read the deploy logs. Three lines tell you the fo
 - `Starting tailscale_fwdr` lists what it parsed, including `ts-ephemeral: false` and the source port, target address and target port of each mapping.
 - `listening for connections` confirms the forwarder accepts traffic on that source port.
 
-![](https://orm.drizzle.team/_astro/railway-tailscale-forwarder-logs.BzPtusak_1Q6z2n.webp)
+![](https://orm.drizzle.team/_astro/railway-tailscale-forwarder-logs.BzPtusak_Z2tXsKS.webp)
 
 #### Copy the forwarder domain
 
@@ -112,11 +112,11 @@ Open the `Deployments` tab and read the deploy logs. Three lines tell you the fo
 
 Open the [Machines page](https://login.tailscale.com/admin/machines) in the Tailscale admin console. The forwarder appears there on its own once it starts with a valid auth key.
 
-![](https://orm.drizzle.team/_astro/tailscale-machines-forwarder.7qHmxVbZ_Z29ufOO.webp)
+![](https://orm.drizzle.team/_astro/tailscale-machines-forwarder.7qHmxVbZ_1S1vKr.webp)
 
 Click the machine to open its page. Under `Machine Details`, copy the `Full domain` value. That is the host you connect to from your machine.
 
-![](https://orm.drizzle.team/_astro/tailscale-machine-full-domain.Dbyeapim_Z1USs6p.webp)
+![](https://orm.drizzle.team/_astro/tailscale-machine-full-domain.Dbyeapim_1qAy4Y.webp)
 
 ## Connect Drizzle Kit from your machine
 
@@ -128,7 +128,7 @@ The machine you run `drizzle-kit` on must be signed in to the same tailnet as th
 
 Open the PostgreSQL service in Railway, go to the `Variables` tab, and copy `DATABASE_URL`.
 
-![](https://orm.drizzle.team/_astro/railway-postgres-database-url.BJ_Jex_d_29LfvM.webp)
+![](https://orm.drizzle.team/_astro/railway-postgres-database-url.BJ_Jex_d_29ypXW.webp)
 
 Replace the `***.railway.internal` host with the [Tailscale forwarder’s domain](#copy-the-forwarder-domain) and keep the rest of the string. `railway.internal` cannot be resolved on a machine outside Railway, so you need to connect through the Tailscale forwarder. Put the result in a `.env` file.
 
@@ -178,7 +178,7 @@ npx drizzle-kit studio
 
 It runs on your machine and reads the same `DATABASE_URL`, so it reaches the database through the forwarder. Your new tables are there.
 
-![](https://orm.drizzle.team/_astro/drizzle-studio-posts-table.Bzl9irRq_Z13Lyt6.webp)
+![](https://orm.drizzle.team/_astro/drizzle-studio-posts-table.Bzl9irRq_Z2hHU6u.webp)
 
 For occasional access you do not need Tailscale at all. The Railway CLI opens a temporary tunnel to a private database with `railway connect Postgres --tunnel-only`. A forwarder is the right tool when you need a permanent route, or access from every device on your tailnet.
 

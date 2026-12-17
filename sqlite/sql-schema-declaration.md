@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/sqlite/sql-schema-declaration
 title: "Sql Schema Declaration"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T17:47:51.826Z
+current_date: 2026-12-17T17:47:51.826Z
 ---
 
 ## Drizzle schema
@@ -111,7 +111,7 @@ Let’s go one by one and check how the schema should be defined with drizzle
 
 A table in Drizzle should be defined with at least 1 column, the same as it should be done in database. There is one important thing to know, there is no such thing as a common table object in Drizzle. You need to choose a dialect you are using, PostgreSQL, MySQL, SQLite, etc.
 
-![](https://orm.drizzle.team/_astro/table-structure.fy17afPI_6Eq1p.svg)
+![](https://orm.drizzle.team/_astro/table-structure.fy17afPI_Z2ruafe.svg)
 
 ```ts
 import { sqliteTable, integer } from "drizzle-orm/sqlite-core"
@@ -232,7 +232,7 @@ export const posts = sqliteTable('posts', {
 
 In SQLite, there is no concept of a schema, so you can only define tables within a single SQLite file context
 
-![](https://orm.drizzle.team/_astro/sqlite-db-structure.B9OUpLNM_9zJjL.webp)
+![](https://orm.drizzle.team/_astro/sqlite-db-structure.B9OUpLNM_ZBFP3K.webp)
 
 ### Example
 

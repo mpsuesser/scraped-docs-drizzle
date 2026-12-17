@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/mssql/sustainability
 title: "Sustainability"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T17:47:51.826Z
+current_date: 2026-12-17T17:47:51.826Z
 ---
 
 ## Drizzle Sustainability
@@ -28,7 +28,7 @@ So now PlanetScale is our biggest sponsor, they hired us, and we get to keep doi
 
 So here we are, all core drizzle team members
 
-![group](https://orm.drizzle.team/_astro/group.CN7Z39h6_ZqOquY.webp)
+![group](https://orm.drizzle.team/_astro/group.CN7Z39h6_2o8mab.webp)
 
 #### But let’s talk about each of us:
 

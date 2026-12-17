@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/cockroach/tutorials/railway-studio-tailscale
 title: "Railway Studio Tailscale"
 description: ""
-access_date: 2026-09-18T07:46:44.447Z
-current_date: 2026-09-18T07:46:44.447Z
+access_date: 2026-12-17T17:47:51.826Z
+current_date: 2026-12-17T17:47:51.826Z
 ---
 
 ## Deploy Drizzle Studio or Gateway on Railway with private access over Tailscale
@@ -25,7 +25,7 @@ The template creates two services. One runs the database UI, either Drizzle Stud
 
 The database UI reaches your database over Railway’s private network. The database keeps its `*.railway.internal` domain and stays unreachable from anywhere else.
 
-![A web browser reaches the Tailscale service over the tailnet. Inside the Railway private network, the Tailscale service reaches Drizzle Studio or Gateway, which reaches Postgres.](https://orm.drizzle.team/_astro/railway-tailscale-browser-diagram-light.CJFzdvgv_1Td0zG.webp)
+![A web browser reaches the Tailscale service over the tailnet. Inside the Railway private network, the Tailscale service reaches Drizzle Studio or Gateway, which reaches Postgres.](https://orm.drizzle.team/_astro/railway-tailscale-browser-diagram-light.CJFzdvgv_ZwPO7H.webp)
 
 ## Set up the Railway project
 
@@ -35,19 +35,19 @@ Create a project with a PostgreSQL database that has no public access. If your p
 
 Log in to your [Railway dashboard](https://railway.app/dashboard) and click the `New Project` button.
 
-![Railway create menu with Database selected](https://orm.drizzle.team/_astro/railway-create-service-menu.CGwVzlVj_ZHpEVP.webp)
+![Railway create menu with Database selected](https://orm.drizzle.team/_astro/railway-create-service-menu.CGwVzlVj_21JTVM.webp)
 
 #### Provision a PostgreSQL database
 
 On the project canvas, click the `New` button in the top right corner and select `Database` → `PostgreSQL`. You can also use the command palette ( ⌘ K Ctrl K ) and search for PostgreSQL.
 
-![Railway database menu with PostgreSQL selected](https://orm.drizzle.team/_astro/railway-select-postgres.CyJphHAC_ZIczs6.webp)
+![Railway database menu with PostgreSQL selected](https://orm.drizzle.team/_astro/railway-select-postgres.CyJphHAC_Z10lpRL.webp)
 
 #### Keep the database on the private network
 
 Click on the PostgreSQL service, go to the `Settings` tab, and find the `Networking` section. Verify that public access is disabled. Under `Private Networking` you will see the private domain of the service, for example `postgres.railway.internal`.
 
-![Postgres Settings tab with no public access and the private domain postgres.railway.internal](https://orm.drizzle.team/_astro/railway-postgres-private-networking.2NwPiIFJ_Z1WT18O.webp)
+![Postgres Settings tab with no public access and the private domain postgres.railway.internal](https://orm.drizzle.team/_astro/railway-postgres-private-networking.2NwPiIFJ_Z2hWupC.webp)
 
 ## Choose Gateway or Studio
 
@@ -77,7 +77,7 @@ Press the button below to open the Drizzle Studio with Tailscale template.
 
 Open the `Deploy to` dropdown and select the project that holds your database.
 
-![Drizzle Studio with Tailscale deploy form with DATABASE_URL set to the Postgres reference](https://orm.drizzle.team/_astro/railway-tailscale-studio-template-form.C7pI31wP_2waEA0.webp)
+![Drizzle Studio with Tailscale deploy form with DATABASE_URL set to the Postgres reference](https://orm.drizzle.team/_astro/railway-tailscale-studio-template-form.C7pI31wP_Z1dk8k6.webp)
 
 #### Set the variables
 
@@ -94,7 +94,7 @@ Some variables, such as `TS_HOSTNAME`, are in the collapsed `Pre-Configured Envi
 
 On each service card, click `Save Config`. Then click `Review and deploy`. Railway opens your project with the template in a side panel. Click `Deploy Template` there.
 
-![Project canvas with the Tailscale and Drizzle Studio services next to Postgres](https://orm.drizzle.team/_astro/railway-tailscale-canvas-three-services.F1RxluZu_ZJN79K.webp)
+![Project canvas with the Tailscale and Drizzle Studio services next to Postgres](https://orm.drizzle.team/_astro/railway-tailscale-canvas-three-services.F1RxluZu_1lzCE2.webp)
 
 #### Sign in from the deploy log
 
@@ -108,7 +108,7 @@ with the account that owns your tailnet:
 
 Open the link and sign in. Anyone who opens that link first gets this machine on their tailnet, so do not forward it. The log is visible only to members of your Railway project.
 
-![Tailscale deploy log with the sign-in message and a hidden link](https://orm.drizzle.team/_astro/railway-tailscale-signin-log.ClF8PJDM_Z27w11o.webp)
+![Tailscale deploy log with the sign-in message and a hidden link](https://orm.drizzle.team/_astro/railway-tailscale-signin-log.ClF8PJDM_Z1uwN29.webp)
 
 If your tailnet requires device approval, the log says so and the machine waits until you approve it on the [Machines page](https://login.tailscale.com/admin/machines).
 
@@ -122,7 +122,7 @@ joined tailnet: example.com
 open https://drizzle-studio.example-com.ts.net from any device on your tailnet
 ```
 
-![Tailscale deploy log with the joined tailnet, open and 4983 ready lines](https://orm.drizzle.team/_astro/railway-tailscale-open-log.DHl8dX05_Z1fMJao.webp)
+![Tailscale deploy log with the joined tailnet, open and 4983 ready lines](https://orm.drizzle.team/_astro/railway-tailscale-open-log.DHl8dX05_Z1EwXfR.webp)
 
 Check that the tailnet name is yours. If it is not, someone else opened the sign-in link first, and their tailnet can now reach this service. To take the service back:
 
@@ -143,17 +143,17 @@ Open that address in your web browser. On the first `https://` visit, the Tailsc
 
 Drizzle Studio asks for a passcode on first use.
 
-![Drizzle Studio passcode prompt with a hint to check PASSCODE in Railway container variables](https://orm.drizzle.team/_astro/railway-drizzle-studio-passcode-request.BsRdtiv0_2nsikq.webp)
+![Drizzle Studio passcode prompt with a hint to check PASSCODE in Railway container variables](https://orm.drizzle.team/_astro/railway-drizzle-studio-passcode-request.BsRdtiv0_Z24oNXt.webp)
 
 Open the `Drizzle Studio` service in Railway, go to the `Variables` tab, and copy the value of `PASSCODE`. Paste it into the prompt.
 
-![Drizzle Studio Variables tab with PASSCODE marked](https://orm.drizzle.team/_astro/railway-drizzle-studio-passcode.WNDU7fZe_Z1tbO1P.webp)
+![Drizzle Studio Variables tab with PASSCODE marked](https://orm.drizzle.team/_astro/railway-drizzle-studio-passcode.WNDU7fZe_2iPDBK.webp)
 
 #### Check the connection
 
 Drizzle Studio opens on the database from `DATABASE_URL`.
 
-![Drizzle Studio on the tailnet with the posts table open](https://orm.drizzle.team/_astro/drizzle-studio-on-tailnet.CMPOI83I_2p3xB3.webp)
+![Drizzle Studio on the tailnet with the posts table open](https://orm.drizzle.team/_astro/drizzle-studio-on-tailnet.CMPOI83I_5nACA.webp)
 
 ## Use other ports
 
@@ -175,7 +175,7 @@ A machine that joined by signing in has its key expire on your tailnet’s sched
 
 To avoid that, open the [Machines page](https://login.tailscale.com/admin/machines) once, find the machine, open the menu at the far right of its row, and choose `Disable key expiry`.
 
-![Tailscale Machines page menu with Disable key expiry](https://orm.drizzle.team/_astro/tailscale-machines-disable-key-expiry.CpBnGkG0_1Jf6GJ.webp)
+![Tailscale Machines page menu with Disable key expiry](https://orm.drizzle.team/_astro/tailscale-machines-disable-key-expiry.CpBnGkG0_15fh1a.webp)
 
 If you automate deployments and want no sign-in at all, set `TS_AUTHKEY` on the Tailscale service:
 

@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/mssql/guides
 title: "Guides"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T17:47:51.826Z
+current_date: 2026-12-17T17:47:51.826Z
 ---
 
 Guides
@@ -39,5 +39,3 @@ Comprehensive collection of code samples and step-by-step walkthroughs for commo
 [Unique and Case-Insensitive Email Handling](guides/unique-case-insensitive-email.md)
 
 [Vector similarity search with pgvector extension](guides/vector-similarity-search.md)
-
-[PostgreSQL full-text search](guides/postgresql-full-text-search.md)

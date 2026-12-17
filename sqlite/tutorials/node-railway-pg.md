@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/sqlite/tutorials/node-railway-pg
 title: "Node Railway Pg"
 description: ""
-access_date: 2026-11-17T09:48:18.024Z
-current_date: 2026-11-17T09:48:18.024Z
+access_date: 2026-12-17T17:47:51.826Z
+current_date: 2026-12-17T17:47:51.826Z
 ---
 
 ## Drizzle with Node.js and PostgreSQL on Railway
@@ -35,23 +35,23 @@ npm i -D @types/pg tsx
 
 Log in to your [Railway dashboard](https://railway.app/dashboard) and click the `New Project` button.
 
-![](https://orm.drizzle.team/_astro/railway-create-service-menu.CGwVzlVj_ZHpEVP.webp)
+![](https://orm.drizzle.team/_astro/railway-create-service-menu.CGwVzlVj_21JTVM.webp)
 
 #### Provision a PostgreSQL database
 
 On the project canvas, click the `New` button in the top right corner and select `Database` → `PostgreSQL`. You can also use the command palette ( ⌘ K Ctrl K ) and search for PostgreSQL. Railway will provision a new PostgreSQL instance for you.
 
-![](https://orm.drizzle.team/_astro/railway-select-postgres.CyJphHAC_ZIczs6.webp)
+![](https://orm.drizzle.team/_astro/railway-select-postgres.CyJphHAC_Z10lpRL.webp)
 
 #### Enable public access on the database
 
 By default, Railway keeps the database on the private network, so you cannot reach it from your machine. Click on the PostgreSQL service, go to the `Settings` tab, find the `Networking` section, and click `Add Public Access`.
 
-![](https://orm.drizzle.team/_astro/railway-add-public-access.TUfgMPO5_Z16N3qi.webp)
+![](https://orm.drizzle.team/_astro/railway-add-public-access.TUfgMPO5_Z1AR24K.webp)
 
 Then click `Deploy` in the top bar to apply the change. Railway adds a public host and port, and sets the `DATABASE_PUBLIC_URL` variable on the service.
 
-![](https://orm.drizzle.team/_astro/railway-add-public-access-apply.NFI4rL7q_KUN72.webp)
+![](https://orm.drizzle.team/_astro/railway-add-public-access-apply.NFI4rL7q_mM2nm.webp)
 
 #### Get your connection string
 
@@ -61,7 +61,7 @@ Go to the `Variables` tab of the PostgreSQL service and find the `DATABASE_PUBLI
 postgresql://postgres:password@region.railway.app:port/railway
 ```
 
-![](https://orm.drizzle.team/_astro/railway-postgres-variables.GZosJP1t_Fq5pj.webp)
+![](https://orm.drizzle.team/_astro/railway-postgres-variables.GZosJP1t_Z1rbjC4.webp)
 
 IMPORTANT
 
@@ -288,9 +288,9 @@ Create a new repository on GitHub and push your code to it.
 
 In your Railway project, click the `New` button in the top right corner of the canvas and select `GitHub Repo`. Connect your GitHub account if prompted, then select the repository you just pushed.
 
-![](https://orm.drizzle.team/_astro/railway-canvas-postgres-add-service.BGaaLTWS_ZBovVW.webp)
+![](https://orm.drizzle.team/_astro/railway-canvas-postgres-add-service.BGaaLTWS_2hXpJo.webp)
 
-![](https://orm.drizzle.team/_astro/node-railway-github-repo-search.BDUjjEYj_oR91W.webp)
+![](https://orm.drizzle.team/_astro/node-railway-github-repo-search.BDUjjEYj_1ukDzf.webp)
 
 #### Configure environment variables
 
@@ -300,19 +300,19 @@ Click `Add Variable`, set the name to `DATABASE_URL`, and use the Railway variab
 
 The `${{Postgres.DATABASE_URL}}` reference variable automatically resolves to the **private** internal connection string at runtime, which is optimal for service-to-service communication within Railway. This is different from the public URL you use in your local `.env` file.
 
-![](https://orm.drizzle.team/_astro/node-railway-app-set-database-url.RzsVP2Ya_18idpT.webp)
+![](https://orm.drizzle.team/_astro/node-railway-app-set-database-url.RzsVP2Ya_Z27HqDo.webp)
 
 #### Deploy
 
 Railway will automatically deploy your application when you push to the connected branch. You can monitor the deployment in the `Deployments` tab.
 
-![](https://orm.drizzle.team/_astro/node-railway-deployment-successful.0KBUe6Si_1Sj3vU.webp)
+![](https://orm.drizzle.team/_astro/node-railway-deployment-successful.0KBUe6Si_6EqVC.webp)
 
 #### Verify your setup
 
 Once deployed, navigate to the `Architecture` tab in your Railway project. You should see your application service connected to the PostgreSQL database.
 
-![](https://orm.drizzle.team/_astro/node-railway-canvas-app-postgres-full.CAZMK3aW_1X2HHO.webp)
+![](https://orm.drizzle.team/_astro/node-railway-canvas-app-postgres-full.CAZMK3aW_Z1nnWs.webp)
 
 Alternative: Zero-downtime migrations
 
@@ -324,7 +324,7 @@ On Railway, you can achieve this using a [pre-deploy command](https://docs.railw
 
 In your service settings, scroll down to the **Deploy** section and click **Add pre-deploy step**:
 
-![](https://orm.drizzle.team/_astro/node-railway-app-predeploy-migrate.BGeOyvDt_ZMGIuq.webp)
+![](https://orm.drizzle.team/_astro/node-railway-app-predeploy-migrate.BGeOyvDt_Z1WxpPC.webp)
 
 Enter the following command:
 
@@ -348,13 +348,13 @@ You can deploy [Drizzle Studio](https://orm.drizzle.team/drizzle-studio/overview
 
 Open the `Deploy to` dropdown and select the project that holds your PostgreSQL database. Deploying into the same project lets Drizzle Studio reference the database variables.
 
-![](https://orm.drizzle.team/_astro/railway-deploy-drizzle-studio-project.D7oVsULy_Z1vLj6o.webp)
+![](https://orm.drizzle.team/_astro/railway-deploy-drizzle-studio-project.D7oVsULy_Z8sN33.webp)
 
 #### Set the database connection string
 
 Click `Configure`, set the `DATABASE_URL` variable to `${{Postgres.DATABASE_URL}}` to reference your existing PostgreSQL service, and click `Save Config`. Then click `Review and deploy`.
 
-![](https://orm.drizzle.team/_astro/railway-deploy-drizzle-studio-env.DLgK9Z2w_Zro2ie.webp)
+![](https://orm.drizzle.team/_astro/railway-deploy-drizzle-studio-env.DLgK9Z2w_v5gDx.webp)
 
 ### Option 2: Manual deployment
 
@@ -364,13 +364,13 @@ Show the manual steps
 
 In your Railway project, click the `New` button in the top right corner of the canvas and select `Template`.
 
-![](https://orm.drizzle.team/_astro/node-railway-canvas-postgres-add-new-service.CZowapMT_Z24fsSq.webp)
+![](https://orm.drizzle.team/_astro/node-railway-canvas-postgres-add-new-service.CZowapMT_Z2iOfuv.webp)
 
 #### Select the Drizzle Studio template
 
 Search for `drizzle studio` and select the **Drizzle Studio** template by Drizzle.
 
-![](https://orm.drizzle.team/_astro/railway-template-search-drizzle-studio.Bd48uQw8_Z1SylDV.webp)
+![](https://orm.drizzle.team/_astro/railway-template-search-drizzle-studio.Bd48uQw8_Z2j3AnC.webp)
 
 #### Configure environment variables and deploy
 
@@ -382,7 +382,7 @@ The template comes with three pre-configured environment variables:
 
 Click `Deploy Template` to deploy.
 
-![](https://orm.drizzle.team/_astro/railway-drizzle-studio-template-config.BvbbcNyq_zsmNv.webp)
+![](https://orm.drizzle.team/_astro/railway-drizzle-studio-template-config.BvbbcNyq_2fpHA.webp)
 
 ### After deployment
 
@@ -390,17 +390,17 @@ Click `Deploy Template` to deploy.
 
 Once deployed, click on the Drizzle Studio service in your project, go to the `Settings` tab, and scroll down to the `Networking` section. You will find your public domain under **Public Networking**.
 
-![](https://orm.drizzle.team/_astro/railway-drizzle-studio-networking.Yf-GqdKv_1I8dnz.webp)
+![](https://orm.drizzle.team/_astro/railway-drizzle-studio-networking.Yf-GqdKv_CQSp9.webp)
 
 #### Enter the passcode
 
 Open the Drizzle Studio URL in your browser. On the first visit it asks for a passcode.
 
-![](https://orm.drizzle.team/_astro/railway-drizzle-studio-passcode-request.BsRdtiv0_2nsikq.webp)
+![](https://orm.drizzle.team/_astro/railway-drizzle-studio-passcode-request.BsRdtiv0_Z24oNXt.webp)
 
 Go back to the Drizzle Studio service in Railway, open the `Variables` tab, and copy the value of the `PASSCODE` variable. The template generates it for you, so it is different for every deployment.
 
-![](https://orm.drizzle.team/_astro/railway-drizzle-studio-passcode.WNDU7fZe_Z1tbO1P.webp)
+![](https://orm.drizzle.team/_astro/railway-drizzle-studio-passcode.WNDU7fZe_2iPDBK.webp)
 
 Paste the value into the prompt and click `Continue`.
 
@@ -408,10 +408,10 @@ Paste the value into the prompt and click `Continue`.
 
 You should now see your database tables and can browse, filter, and edit data directly.
 
-![](https://orm.drizzle.team/_astro/drizzle-studio-posts-table.Bzl9irRq_Z13Lyt6.webp)
+![](https://orm.drizzle.team/_astro/drizzle-studio-posts-table.Bzl9irRq_Z2hHU6u.webp)
 
 #### Verify your setup
 
 Navigate to the `Architecture` tab in your Railway project. You should now see three services: your application, the PostgreSQL database, and Drizzle Studio.
 
-![](https://orm.drizzle.team/_astro/node-railway-canvas-all-services.r1oWNHu6_Z1JaG3B.webp)
+![](https://orm.drizzle.team/_astro/node-railway-canvas-all-services.r1oWNHu6_1wV90E.webp)

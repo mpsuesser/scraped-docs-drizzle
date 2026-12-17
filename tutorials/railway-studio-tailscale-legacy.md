@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/tutorials/railway-studio-tailscale-legacy
 title: "Railway Studio Tailscale Legacy"
 description: ""
-access_date: 2026-09-17T14:33:08.314Z
-current_date: 2026-09-17T14:33:08.314Z
+access_date: 2026-12-17T17:47:51.826Z
+current_date: 2026-12-17T17:47:51.826Z
 ---
 
 ## Drizzle Studio and Gateway on Railway behind Tailscale \[OUTDATED\]
@@ -28,7 +28,7 @@ This guide assumes the following:
 
 Railway gives every service a private domain that ends in `.railway.internal`. Those domains resolve only inside the project. The Tailscale Forwarder runs as a service in the same project, so it can reach them. It also joins your tailnet as a machine, so your own devices can reach it.
 
-![](https://orm.drizzle.team/_astro/railway-studio-tailscale-diagram-light.D8JOKNF8_5Iaui.webp) ![](https://orm.drizzle.team/_astro/railway-studio-tailscale-diagram-dark.B9xaJZtA_dl7gB.webp)
+![](https://orm.drizzle.team/_astro/railway-studio-tailscale-diagram-light.D8JOKNF8_NQUlT.webp) ![](https://orm.drizzle.team/_astro/railway-studio-tailscale-diagram-dark.B9xaJZtA_1bs0Hb.webp)
 
 ## Set up the Railway project
 
@@ -36,19 +36,19 @@ Railway gives every service a private domain that ends in `.railway.internal`. T
 
 Log in to your [Railway dashboard](https://railway.app/dashboard) and click the `New Project` button.
 
-![](https://orm.drizzle.team/_astro/railway-create-service-menu.CGwVzlVj_ZHpEVP.webp)
+![](https://orm.drizzle.team/_astro/railway-create-service-menu.CGwVzlVj_21JTVM.webp)
 
 #### Provision a PostgreSQL database
 
 On the project canvas, click the `New` button in the top right corner and select `Database` → `PostgreSQL`. You can also use the command palette ( ⌘ K Ctrl K ) and search for PostgreSQL.
 
-![](https://orm.drizzle.team/_astro/railway-select-postgres.CyJphHAC_ZIczs6.webp)
+![](https://orm.drizzle.team/_astro/railway-select-postgres.CyJphHAC_Z10lpRL.webp)
 
 #### Keep the database on the private network
 
 Click on the PostgreSQL service, go to the `Settings` tab, and find the `Networking` section. Verify that public access is disabled. Under `Private Networking` you will see the private domain of the service, for example `postgres.railway.internal`. The forwarder will use that domain.
 
-![](https://orm.drizzle.team/_astro/railway-postgres-private-networking.2NwPiIFJ_Z1WT18O.webp)
+![](https://orm.drizzle.team/_astro/railway-postgres-private-networking.2NwPiIFJ_Z2hWupC.webp)
 
 ## Choose Gateway or Studio
 
@@ -86,29 +86,29 @@ Open the `Deploy to` dropdown and select the project that holds your database. B
 
 The template comes with three variables. Set `DATABASE_URL` to `${{Postgres.DATABASE_URL}}`, which resolves to the private connection string of the database, so Drizzle Studio reaches it over the Railway private network. `PASSCODE` guards access to the UI and the template generates it. `PORT` is set to `4983`; leave it as it is, because the forwarder mapping you add later points at the same number. Click `Deploy`.
 
-![](https://orm.drizzle.team/_astro/railway-deploy-drizzle-studio-env.DLgK9Z2w_Zro2ie.webp)
+![](https://orm.drizzle.team/_astro/railway-deploy-drizzle-studio-env.DLgK9Z2w_v5gDx.webp)
 
 #### Remove the public domain
 
 Go to the `Settings` tab of the Drizzle Studio service and find the `Networking` section. If Railway generated a public domain, remove it. Keep the private domain. After this step the UI is reachable only from inside the project, and soon from your tailnet.
 
-![](https://orm.drizzle.team/_astro/railway-drizzle-studio-remove-public-domain.hqzvWid5_1TKMLA.webp)
+![](https://orm.drizzle.team/_astro/railway-drizzle-studio-remove-public-domain.hqzvWid5_ZGgRsl.webp)
 
 #### Check MagicDNS and HTTPS certificates
 
 Open the [DNS page](https://login.tailscale.com/admin/dns) in the Tailscale admin console. Both **MagicDNS** and **HTTPS Certificates** must be enabled. Each section offers the opposite action, so a button that reads `Disable MagicDNS...` means MagicDNS is already on. MagicDNS gives the forwarder a stable machine name. HTTPS certificates let the forwarder serve the UI over HTTPS.
 
-![](https://orm.drizzle.team/_astro/tailscale-dns-magicdns-https.B7RbkVw2_pKPF8.webp)
+![](https://orm.drizzle.team/_astro/tailscale-dns-magicdns-https.B7RbkVw2_Lxdbt.webp)
 
 #### Create a reusable auth key
 
 Go to the [Keys page](https://login.tailscale.com/admin/settings/keys) in the settings menu and click `Generate auth key`. Add a description and turn on `Reusable`. Leave the other settings as they are. A reusable key lets the forwarder register itself again when it starts without existing state.
 
-![](https://orm.drizzle.team/_astro/tailscale-generate-auth-key.CXe6lSd__ZqEHR4.webp)
+![](https://orm.drizzle.team/_astro/tailscale-generate-auth-key.CXe6lSd__Z1X7kJM.webp)
 
 Click `Generate key`. Copy the key now, because the admin console shows it only once.
 
-![](https://orm.drizzle.team/_astro/tailscale-auth-key-created.3CktNE2S_Z1aH9cK.webp)
+![](https://orm.drizzle.team/_astro/tailscale-auth-key-created.3CktNE2S_Z13ERkn.webp)
 
 #### Deploy the Tailscale Forwarder
 
@@ -124,7 +124,7 @@ Paste your auth key into `TS_AUTHKEY`. Then set `CONNECTION_MAPPING_01` to the d
 
 This forwards port `5432` on the forwarder to your database.
 
-![](https://orm.drizzle.team/_astro/railway-tailscale-forwarder-template-config.Dtw36ieS_Z2w6GtM.webp)
+![](https://orm.drizzle.team/_astro/railway-tailscale-forwarder-template-config.Dtw36ieS_1wrnNb.webp)
 
 The template setup screen shows only the variables the template declares, and you cannot add new ones there. `CONNECTION_MAPPING_01` is the only mapping you can set now. You will add the second one after the service exists.
 
@@ -138,7 +138,7 @@ Open the `Deployments` tab and read the deploy logs. Three lines tell you the fo
 - `Starting tailscale_fwdr` lists what it parsed, including `ts-ephemeral: false` and the source port, target address and target port of each mapping.
 - `listening for connections` confirms the forwarder accepts traffic on that source port.
 
-![](https://orm.drizzle.team/_astro/railway-tailscale-forwarder-logs.BzPtusak_1Q6z2n.webp)
+![](https://orm.drizzle.team/_astro/railway-tailscale-forwarder-logs.BzPtusak_Z2tXsKS.webp)
 
 #### Add the mapping for the UI
 
@@ -150,21 +150,21 @@ Open the `Variables` tab of the Tailscale Forwarder service and add a second map
 
 This forwards port `4983` on the forwarder to the UI. Both numbers are `4983`: the port the forwarder listens on, and the `PORT` the template sets. The `https:` prefix makes the forwarder terminate TLS with a certificate for its own machine name, which is why HTTPS certificates must be enabled on your tailnet.
 
-![](https://orm.drizzle.team/_astro/railway-tailscale-forwarder-variables.DUhIL-MX_23HuNo.webp)
+![](https://orm.drizzle.team/_astro/railway-tailscale-forwarder-variables.DUhIL-MX_ZaVoot.webp)
 
 Click `Deploy` in the top bar to apply the change.
 
-![](https://orm.drizzle.team/_astro/railway-tailscale-forwarder-variables-apply.EbUEgwpg_106RDI.webp)
+![](https://orm.drizzle.team/_astro/railway-tailscale-forwarder-variables-apply.EbUEgwpg_2oDisY.webp)
 
 #### Copy the forwarder domain
 
 Open the [Machines page](https://login.tailscale.com/admin/machines) in the Tailscale admin console. The forwarder appears there on its own once it starts with a valid auth key.
 
-![](https://orm.drizzle.team/_astro/tailscale-machines-forwarder.7qHmxVbZ_Z29ufOO.webp)
+![](https://orm.drizzle.team/_astro/tailscale-machines-forwarder.7qHmxVbZ_1S1vKr.webp)
 
 Click the machine to open its page. Under `Machine Details`, copy the `Full domain` value. That is the host you use to open the UI.
 
-![](https://orm.drizzle.team/_astro/tailscale-machine-full-domain.Dbyeapim_Z1USs6p.webp)
+![](https://orm.drizzle.team/_astro/tailscale-machine-full-domain.Dbyeapim_1qAy4Y.webp)
 
 #### Open the Studio URL
 
@@ -180,17 +180,17 @@ Make sure you specify `https://` - opening the URL via `http://` will not work, 
 
 Drizzle Studio asks for a passcode on first use.
 
-![](https://orm.drizzle.team/_astro/railway-drizzle-studio-passcode-request.BsRdtiv0_2nsikq.webp)
+![](https://orm.drizzle.team/_astro/railway-drizzle-studio-passcode-request.BsRdtiv0_Z24oNXt.webp)
 
 Open the Drizzle Studio service in Railway, go to the `Variables` tab, and copy the value of `PASSCODE`. Paste it into the prompt.
 
-![](https://orm.drizzle.team/_astro/railway-drizzle-studio-passcode.WNDU7fZe_Z1tbO1P.webp)
+![](https://orm.drizzle.team/_astro/railway-drizzle-studio-passcode.WNDU7fZe_2iPDBK.webp)
 
 #### Check the connection
 
 Drizzle Studio opens on the database from `DATABASE_URL`, so there is nothing to connect by hand. It has no tables yet, because you have not applied a schema to it. The next section shows how to create them.
 
-![](https://orm.drizzle.team/_astro/drizzle-studio-connected.BW737gr4_Zgt6yn.webp)
+![](https://orm.drizzle.team/_astro/drizzle-studio-connected.BW737gr4_ZhJSRK.webp)
 
 ## Next steps
 

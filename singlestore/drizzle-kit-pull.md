@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/singlestore/drizzle-kit-pull
 title: "Drizzle Kit Pull"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T17:47:51.826Z
+current_date: 2026-12-17T17:47:51.826Z
 ---
 
 ## drizzle-kit pull
@@ -164,4 +164,4 @@ npx drizzle-kit pull --dialect=singlestore --url=mysql://user:password@host:3306
 npx drizzle-kit pull --dialect=singlestore --tablesFilter=‘user*’ url=mysql://user:password@host:3306/dbname
 ```
 
-![](https://orm.drizzle.team/_astro/introspect_mysql.Hk8acObY_Z20dDww.webp)
+![](https://orm.drizzle.team/_astro/introspect_mysql.Hk8acObY_noYAb.webp)

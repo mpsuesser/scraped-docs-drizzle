@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/sql-schema-declaration
 title: "Sql Schema Declaration"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T17:47:51.826Z
+current_date: 2026-12-17T17:47:51.826Z
 ---
 
 ## Drizzle schema
@@ -115,7 +115,7 @@ Let’s go one by one and check how the schema should be defined with drizzle
 
 A table in Drizzle should be defined with at least 1 column, the same as it should be done in database. There is one important thing to know, there is no such thing as a common table object in drizzle. You need to choose a dialect you are using, PostgreSQL, MySQL, SQLite, etc.
 
-![](https://orm.drizzle.team/_astro/table-structure.fy17afPI_6Eq1p.svg)
+![](https://orm.drizzle.team/_astro/table-structure.fy17afPI_Z2ruafe.svg)
 
 ```ts
 import { pgTable, integer } from "drizzle-orm/pg-core"
@@ -236,7 +236,7 @@ export const posts = pgTable('posts', {
 
 In PostgreSQL, there is an entity called a `schema` (which we believe should be called `folders`). This creates a structure in PostgreSQL:
 
-![](https://orm.drizzle.team/_astro/postgresql-db-structure.BPKhPpto_2mAGNT.webp)
+![](https://orm.drizzle.team/_astro/postgresql-db-structure.BPKhPpto_Z1CFyRt.webp)
 
 You can manage your PostgreSQL schemas with `pgSchema` and place any other models inside it.
 
@@ -326,7 +326,3 @@ function generateUniqueString(length: number = 12): string {
   return uniqueString;
 }
 ```
-
-#### What’s next?
-
-**Zero to Hero**

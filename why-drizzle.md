@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/why-drizzle
 title: "Why Drizzle"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T17:47:51.826Z
+current_date: 2026-12-17T17:47:51.826Z
 ---
 
 > Drizzle is a good friend who’s there for you when necessary and doesn’t bother when you need some space.
@@ -14,7 +14,7 @@ It looks and feels simple, performs on day *1000* of your project, lets you do t
 
 **It’s the only ORM with both [relational](rqb.md) and [SQL-like](select.md) query APIs**, providing you the best of both worlds when it comes to accessing your relational data. Drizzle is lightweight, performant, typesafe, non-lactose, gluten-free, sober, flexible and **serverless-ready by design**. Drizzle is not just a library, it’s an experience. 🤩
 
-[![Drizzle bestofjs](https://orm.drizzle.team/_astro/bestofjs.Dmfq7AUp_26yiDJ.webp)](https://bestofjs.org/projects/drizzle-orm)
+[![Drizzle bestofjs](https://orm.drizzle.team/_astro/bestofjs.Dmfq7AUp_ZbFda5.webp)](https://bestofjs.org/projects/drizzle-orm)
 
 ## Headless ORM?
 
@@ -69,7 +69,7 @@ const result = await db.query.users.findMany({
 
 The best part is no part. **Drizzle has exactly 0 dependencies!**
 
-![Drizzle is slim an Serverless ready](https://orm.drizzle.team/_astro/drizzle31kb.6Mn-oJyX_ZHNm12.webp)
+![Drizzle is slim an Serverless ready](https://orm.drizzle.team/_astro/drizzle31kb.6Mn-oJyX_HovKG.webp)
 
 Drizzle ORM is dialect-specific, slim, performant and serverless-ready **by design**.
 

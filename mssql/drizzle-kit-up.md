@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/mssql/drizzle-kit-up
 title: "Drizzle Kit Up"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T17:47:51.826Z
+current_date: 2026-12-17T17:47:51.826Z
 ---
 
 ## drizzle-kit up
@@ -74,4 +74,4 @@ npx drizzle-kit up --dialect=mssql
 npx drizzle-kit up --dialect=mssql --out=./migrations-folder
 ```
 
-![](https://orm.drizzle.team/_astro/up_mysql.FpcTUeNG_Zl2NXa.webp)
+![](https://orm.drizzle.team/_astro/up_mysql.FpcTUeNG_Z1yslYF.webp)

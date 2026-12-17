@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/singlestore/tutorials/railway-tailscale-existing-project
 title: "Railway Tailscale Existing Project"
 description: ""
-access_date: 2026-09-18T07:46:44.447Z
-current_date: 2026-09-18T07:46:44.447Z
+access_date: 2026-12-17T17:47:51.826Z
+current_date: 2026-12-17T17:47:51.826Z
 ---
 
 ## Add private access to Drizzle Studio, Gateway or a database on Railway with Tailscale
@@ -39,7 +39,7 @@ Press the button below to open the Tailscale for Drizzle template.
 
 Open the `Deploy to` dropdown and select the project that holds your Drizzle Studio service.
 
-![Tailscale for Drizzle deploy form with TS_FORWARD_BROWSER set to a reference to the Drizzle Studio service](https://orm.drizzle.team/_astro/railway-tailscale-sidecar-studio-form.BgUz0F6Y_KbMW2.webp)
+![Tailscale for Drizzle deploy form with TS_FORWARD_BROWSER set to a reference to the Drizzle Studio service](https://orm.drizzle.team/_astro/railway-tailscale-sidecar-studio-form.BgUz0F6Y_Z1KRH8r.webp)
 
 #### Set the variables
 
@@ -61,7 +61,7 @@ This step is optional. Without it, the database UI stays reachable on its public
 
 Go to the `Settings` tab of the Drizzle Studio service and find the `Networking` section. If Railway generated a public domain, remove it. Keep the private domain.
 
-![Drizzle Studio Settings tab with the delete button of the public domain marked](https://orm.drizzle.team/_astro/railway-drizzle-studio-remove-public-domain.hqzvWid5_1TKMLA.webp)
+![Drizzle Studio Settings tab with the delete button of the public domain marked](https://orm.drizzle.team/_astro/railway-drizzle-studio-remove-public-domain.hqzvWid5_ZGgRsl.webp)
 
 #### Sign in from the deploy log
 
@@ -75,7 +75,7 @@ with the account that owns your tailnet:
 
 Open the link and sign in. Anyone who opens that link first gets this machine on their tailnet, so do not forward it. The log is visible only to members of your Railway project.
 
-![Tailscale deploy log with the sign-in message and a hidden link](https://orm.drizzle.team/_astro/railway-tailscale-signin-log.ClF8PJDM_Z27w11o.webp)
+![Tailscale deploy log with the sign-in message and a hidden link](https://orm.drizzle.team/_astro/railway-tailscale-signin-log.ClF8PJDM_Z1uwN29.webp)
 
 If your tailnet requires device approval, the log says so and the machine waits until you approve it on the [Machines page](https://login.tailscale.com/admin/machines).
 
@@ -89,7 +89,7 @@ joined tailnet: example.com
 open https://drizzle-studio.example-com.ts.net from any device on your tailnet
 ```
 
-![Tailscale deploy log with the joined tailnet, open and 4983 ready lines](https://orm.drizzle.team/_astro/railway-tailscale-open-log.DHl8dX05_Z1fMJao.webp)
+![Tailscale deploy log with the joined tailnet, open and 4983 ready lines](https://orm.drizzle.team/_astro/railway-tailscale-open-log.DHl8dX05_Z1EwXfR.webp)
 
 Check that the tailnet name is yours. If it is not, someone else opened the sign-in link first, and their tailnet can now reach this service. To take the service back:
 
@@ -110,7 +110,7 @@ Open that address in your web browser. On the first `https://` visit, the Tailsc
 
 Drizzle Studio asks for a passcode on first use.
 
-![Drizzle Studio passcode prompt with a hint to check PASSCODE in Railway container variables](https://orm.drizzle.team/_astro/railway-drizzle-studio-passcode-request.BsRdtiv0_2nsikq.webp)
+![Drizzle Studio passcode prompt with a hint to check PASSCODE in Railway container variables](https://orm.drizzle.team/_astro/railway-drizzle-studio-passcode-request.BsRdtiv0_Z24oNXt.webp)
 
 Open your Drizzle Studio service in Railway, go to the `Variables` tab, and copy the value of `PASSCODE`. Paste it into the prompt.
 
@@ -118,7 +118,7 @@ Open your Drizzle Studio service in Railway, go to the `Variables` tab, and copy
 
 Drizzle Studio opens on the database from `DATABASE_URL`, as it did on the public domain.
 
-![Drizzle Studio on the tailnet with the posts table open](https://orm.drizzle.team/_astro/drizzle-studio-on-tailnet.CMPOI83I_2p3xB3.webp)
+![Drizzle Studio on the tailnet with the posts table open](https://orm.drizzle.team/_astro/drizzle-studio-on-tailnet.CMPOI83I_5nACA.webp)
 
 ## Use other ports
 
@@ -140,7 +140,7 @@ A machine that joined by signing in has its key expire on your tailnet’s sched
 
 To avoid that, open the [Machines page](https://login.tailscale.com/admin/machines) once, find the machine, open the menu at the far right of its row, and choose `Disable key expiry`.
 
-![Tailscale Machines page menu with Disable key expiry](https://orm.drizzle.team/_astro/tailscale-machines-disable-key-expiry.CpBnGkG0_1Jf6GJ.webp)
+![Tailscale Machines page menu with Disable key expiry](https://orm.drizzle.team/_astro/tailscale-machines-disable-key-expiry.CpBnGkG0_15fh1a.webp)
 
 If you automate deployments and want no sign-in at all, set `TS_AUTHKEY` on the Tailscale service:
 
