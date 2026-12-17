@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/get-started/neon-new
 title: "Neon New"
 description: ""
-access_date: 2026-12-17T09:36:01.084Z
-current_date: 2026-12-17T09:36:01.084Z
+access_date: 2026-12-17T10:04:35.755Z
+current_date: 2026-12-17T10:04:35.755Z
 ---
 
 ## Get Started with Drizzle and Neon
@@ -14,9 +14,7 @@ This guide assumes familiarity with:
 - **tsx** - package for running TypeScript files - [read here](https://tsx.hirok.io/)
 - **Neon** - serverless Postgres platform - [read here](https://neon.tech/docs/introduction)
 
-Drizzle connects to Neon over HTTP or WebSockets, so you can query Neon from serverless environments without TCP. Querying over HTTP is faster for single, non-interactive transactions.
-
-If you need session or interactive transaction support, use WebSockets. You can also connect to a Neon database over TCP, as in the [PostgreSQL guide](postgresql-new.md).
+Drizzle connects to Neon over HTTP, WebSockets or TCP. This guide uses HTTP, the fastest option for single, non-interactive queries from serverless environments. For sessions or interactive transactions, use WebSockets or TCP. See [Neon connection options](../connect-neon.md).
 
 #### Basic file structure
 

@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/get-started-postgresql
 title: "Get Started Postgresql"
 description: ""
-access_date: 2026-12-17T09:36:01.084Z
-current_date: 2026-12-17T09:36:01.084Z
+access_date: 2026-12-17T10:04:35.755Z
+current_date: 2026-12-17T10:04:35.755Z
 ---
 
 ## Drizzle <> PostgreSQL
@@ -17,8 +17,6 @@ Drizzle has its own PostgreSQL driver, Drizzle Postgres. It ships inside `drizzl
 Drizzle Postgres pipelines queries on a connection, reuses named prepared statements and detects connection poolers. It also gives you [`db.batch()`, `db.pipeline()`, `db.parallel()`, `db.bulkInsert()` and `db.bulkUpdate()`](batch-api.md).
 
 You can still connect with `node-postgres` or `postgres.js`. See [Other drivers](#other-drivers).
-
-## Drizzle Postgres driver
 
 #### Step 1 - Install packages
 
@@ -97,7 +95,7 @@ This guide assumes familiarity with:
 
 - node-postgres [basics](https://node-postgres.com/)
 
-The [Drizzle Postgres driver](#drizzle-postgres-driver) connects without the `pg` package.
+Drizzle Postgres, shown at the top of this page, connects without the `pg` package.
 
 #### Step 1 - Install packages
 
@@ -138,7 +136,7 @@ This guide assumes familiarity with:
 
 - postgres.js [basics](https://github.com/porsager/postgres?tab=readme-ov-file#usage)
 
-The [Drizzle Postgres driver](#drizzle-postgres-driver) connects without the `postgres` package.
+Drizzle Postgres, shown at the top of this page, connects without the `postgres` package.
 
 #### Step 1 - Install packages
 
