@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/connect-pglite
 title: "Connect Pglite"
 description: ""
-access_date: 2026-12-17T10:27:15.995Z
-current_date: 2026-12-17T10:27:15.995Z
+access_date: 2026-12-17T18:26:47.512Z
+current_date: 2026-12-17T18:26:47.512Z
 ---
 
 ## Drizzle <> PGlite
@@ -20,7 +20,7 @@ It can be used as an ephemeral in-memory database, or with persistence either to
 
 Unlike previous “Postgres in the browser” projects, PGlite does not use a Linux virtual machine - it is simply Postgres in WASM.
 
-Connect with Drizzle Postgres, the driver that ships inside `drizzle-orm`. It runs over PGlite with named statements and pipelining, and gives you [`db.batch()`, `db.pipeline()`, `db.bulkInsert()` and `db.bulkUpdate()`](batch-api.md). You can also use the [`drizzle-orm/pglite`](#drizzle-ormpglite) driver.
+Connect with Drizzle Postgres, the driver that ships inside `drizzle-orm`. It runs over PGlite with named statements and pipelining, and gives you [`db.batch()`](batch.md), [`db.pipeline()`](pipeline.md), [`db.bulkInsert()`](bulk-inserts-updates.md#bulkinsert) and [`db.bulkUpdate()`](bulk-inserts-updates.md#bulkupdate). You can also use the [`drizzle-orm/pglite`](#drizzle-ormpglite) driver.
 
 Run PGlite in process with `drizzle-orm/postgres/pglite`, in memory or in a directory.
 

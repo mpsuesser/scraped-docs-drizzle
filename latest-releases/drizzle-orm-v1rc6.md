@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc6
 title: "Drizzle Orm V1rc6"
 description: ""
-access_date: 2026-11-21T11:11:39.779Z
-current_date: 2026-11-21T11:11:39.779Z
+access_date: 2026-12-17T18:26:47.512Z
+current_date: 2026-12-17T18:26:47.512Z
 ---
 
 ## Drizzle ORM, Drizzle Kit and Drizzle Pulse v1.0.0-rc.6 release
@@ -167,9 +167,9 @@ current_date: 2026-11-21T11:11:39.779Z
 ### New features
 
 - Drizzle Postgres (`drizzle-orm/postgres`):
-	- Added [`db.pipeline([...])`](../batch-api.md#pipeline) for sending queries back-to-back on one pooled connection and [`db.parallel([...])`](../batch-api.md#parallel) for running queries concurrently across the pool. Both run without a shared transaction and return one `PromiseSettledResult` per query. The [HTTP variants](../batch-api.md#http-connections) differ in how they send queries.
-		- [`db.batch([...], options)`](../batch-api.md#batch) accepts transaction options (`isolation`, `readOnly`, `deferrable`, `snapshot`). The driver sends the batch in one round trip and exposes telemetry as `response.metrics` when you pass `metrics: true | 'ms' | 'us'`.
-		- Added [`db.bulkInsert(table, rows, options?)`](../batch-api.md#bulkinsert) for multi-row inserts and [`db.bulkUpdate(table, rows, { by })`](../batch-api.md#bulkupdate) for updates matched by key using `unnest`. Both apply the relevant runtime defaults and run chunks in one transaction by default. Set `atomic: false` to commit each chunk separately.
+	- Added [`db.pipeline([...])`](../pipeline.md) for sending queries back-to-back on one pooled connection and [`db.parallel([...])`](../parallel.md) for running queries concurrently across the pool. Both run without a shared transaction and return one `PromiseSettledResult` per query. The HTTP variants ([pipeline](../pipeline.md#http-connections), [parallel](../parallel.md#http-connections)) differ in how they send queries.
+		- [`db.batch([...], options)`](../batch.md) accepts transaction options (`isolation`, `readOnly`, `deferrable`, `snapshot`). The driver sends the batch in one round trip and exposes telemetry as `response.metrics` when you pass `metrics: true | 'ms' | 'us'`.
+		- Added [`db.bulkInsert(table, rows, options?)`](../bulk-inserts-updates.md#bulkinsert) for multi-row inserts and [`db.bulkUpdate(table, rows, { by })`](../bulk-inserts-updates.md#bulkupdate) for updates matched by key using `unnest`. Both apply the relevant runtime defaults and run chunks in one transaction by default. Set `atomic: false` to commit each chunk separately.
 - Added `drizzle-orm/postgres/pglite` - Drizzle Postgres over an in-process PGlite instance (named statements, pipelining, `batch`, `pipeline`, bulk methods):
 	```ts
 	import { drizzle } from 'drizzle-orm/postgres/pglite';

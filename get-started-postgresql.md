@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/get-started-postgresql
 title: "Get Started Postgresql"
 description: ""
-access_date: 2026-12-17T10:27:15.995Z
-current_date: 2026-12-17T10:27:15.995Z
+access_date: 2026-12-17T18:26:47.512Z
+current_date: 2026-12-17T18:26:47.512Z
 ---
 
 ## Drizzle <> PostgreSQL
@@ -14,7 +14,7 @@ This guide assumes familiarity with:
 
 Drizzle has its own PostgreSQL driver, Drizzle Postgres. It ships inside `drizzle-orm`, so you don’t install a separate driver package. Use it for new projects.
 
-Drizzle Postgres pipelines queries on a connection, reuses named prepared statements and detects connection poolers. It also gives you [`db.batch()`, `db.pipeline()`, `db.parallel()`, `db.bulkInsert()` and `db.bulkUpdate()`](batch-api.md).
+Drizzle Postgres pipelines queries on a connection, reuses named prepared statements and detects connection poolers. It also gives you [`db.batch()`](batch.md), [`db.pipeline()`](pipeline.md), [`db.parallel()`](parallel.md), [`db.bulkInsert()`](bulk-inserts-updates.md#bulkinsert) and [`db.bulkUpdate()`](bulk-inserts-updates.md#bulkupdate).
 
 You can still connect with [`node-postgres`](#node-postgres) or [`postgres.js`](#postgresjs).
 

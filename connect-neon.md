@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/connect-neon
 title: "Connect Neon"
 description: ""
-access_date: 2026-12-17T10:27:15.995Z
-current_date: 2026-12-17T10:27:15.995Z
+access_date: 2026-12-17T18:26:47.512Z
+current_date: 2026-12-17T18:26:47.512Z
 ---
 
 ## Drizzle <> Neon Postgres
@@ -16,7 +16,7 @@ This guide assumes familiarity with:
 
 Drizzle Postgres, the driver that ships inside `drizzle-orm`, connects to Neon in three ways. None of them needs the `@neondatabase/serverless` package:
 
-- **HTTP** (`drizzle-orm/postgres/neon-http`) - each query is one HTTP request. It is the fastest option for single queries and non-interactive transactions ([`db.batch()`](batch-api.md#batch)) in serverless and edge functions.
+- **HTTP** (`drizzle-orm/postgres/neon-http`) - each query is one HTTP request. It is the fastest option for single queries and non-interactive transactions ([`db.batch()`](batch.md)) in serverless and edge functions.
 - **WebSockets** (`drizzle-orm/postgres/neon-ws`) - a session over a WebSocket. Use it in serverless and edge functions when you need interactive transactions.
 - **TCP** (`drizzle-orm/postgres`) - a regular Postgres connection. Use it in long-running servers.
 

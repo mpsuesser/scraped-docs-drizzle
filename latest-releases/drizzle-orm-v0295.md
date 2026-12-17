@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v0295
 title: "Drizzle Orm V0295"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T18:26:47.512Z
+current_date: 2026-12-17T18:26:47.512Z
 ---
 
 ## DrizzleORM v0.29.5 release
@@ -78,7 +78,7 @@ await migrate(db, {
 You can find more information about SQLite proxy in [docs](../sqlite/get-started-sqlite.md#http-proxy).
 
 - You can now use `.query.findFirst` and `.query.findMany` syntax with sqlite proxy driver
-- SQLite Proxy supports batch requests, the same as it’s done for all other drivers. Check full [docs](../batch-api.md)
+- SQLite Proxy supports batch requests, the same as it’s done for all other drivers. Check full [docs](../sqlite/batch-api.md)
 	You will need to specify a specific callback for batch queries and handle requests to proxy server:
 ```ts
 import { drizzle } from 'drizzle-orm/sqlite-proxy';
