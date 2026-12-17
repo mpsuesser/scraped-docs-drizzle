@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/connect-pglite
 title: "Connect Pglite"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T09:36:01.084Z
+current_date: 2026-12-17T09:36:01.084Z
 ---
 
 ## Drizzle <> PGlite
@@ -19,6 +19,49 @@ According to the **[official repo](https://github.com/electric-sql/pglite)**, PG
 It can be used as an ephemeral in-memory database, or with persistence either to the file system (Node/Bun) or indexedDB (Browser).
 
 Unlike previous “Postgres in the browser” projects, PGlite does not use a Linux virtual machine - it is simply Postgres in WASM.
+
+Connect with Drizzle Postgres, the driver that ships inside `drizzle-orm`. It runs over PGlite with named statements and pipelining, and gives you [`db.batch()`, `db.pipeline()`, `db.bulkInsert()` and `db.bulkUpdate()`](batch-api.md). You can also use the `drizzle-orm/pglite` driver, see [Other drivers](#other-drivers).
+
+## Drizzle Postgres driver
+
+Run PGlite in process with `drizzle-orm/postgres/pglite`, in memory or in a directory.
+
+#### Step 1 - Install packages
+
+```shell
+npm i drizzle-orm@rc @electric-sql/pglite
+npm i -D drizzle-kit@rc
+```
+
+#### Step 2 - Initialize the driver and make a query
+
+```typescript
+import { drizzle } from 'drizzle-orm/postgres/pglite';
+
+const db = drizzle();
+
+await db.select().from(...);
+```
+
+If you need to provide your existing PGlite instance:
+
+```typescript
+import { PGlite } from '@electric-sql/pglite';
+import { drizzle } from 'drizzle-orm/postgres/pglite';
+
+const client = await PGlite.create();
+const db = drizzle({ connection: client });
+
+await db.select().from(users);
+```
+
+Drizzle leaves your instance open when you close `db.$client`.
+
+## Other drivers
+
+### drizzle-orm/pglite
+
+The [Drizzle Postgres driver](#drizzle-postgres-driver) also runs over PGlite, with named statements, pipelining and the batch API.
 
 #### Step 1 - Install packages
 

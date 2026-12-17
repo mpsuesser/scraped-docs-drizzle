@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/get-started/vercel-existing
 title: "Vercel Existing"
 description: ""
-access_date: 2026-11-19T10:11:18.636Z
-current_date: 2026-11-19T10:11:18.636Z
+access_date: 2026-12-17T09:36:01.084Z
+current_date: 2026-12-17T09:36:01.084Z
 ---
 
 ## Get Started with Drizzle and Vercel Postgres in existing project
@@ -13,7 +13,6 @@ This guide assumes familiarity with:
 - **dotenv** - package for managing environment variables - [read here](https://www.npmjs.com/package/dotenv)
 - **tsx** - package for running TypeScript files - [read here](https://tsx.hirok.io/)
 - **Vercel Postgres database** - [read here](https://vercel.com/docs/storage/vercel-postgres)
-- **Vercel Postgres driver** - [read here](https://vercel.com/docs/storage/vercel-postgres/sdk) & [GitHub](https://github.com/vercel/storage/tree/main/packages/postgres)
 
 #### Basic file structure
 
@@ -32,10 +31,10 @@ This is the basic file structure of the project. In the `src/db` directory, we h
  └ 📜 tsconfig.json
 ```
 
-#### Step 1 - Install required package
+#### Step 1 - Install packages
 
 ```shell
-npm i drizzle-orm@rc @vercel/postgres dotenv
+npm i drizzle-orm@rc dotenv
 npm i -D drizzle-kit@rc tsx
 ```
 
@@ -140,31 +139,37 @@ We recommend transferring the generated code from `drizzle/schema.ts` and `drizz
 Create a `index.ts` file in the `src` directory and initialize the connection:
 
 ```typescript
-import { drizzle } from 'drizzle-orm/vercel-postgres';
+import 'dotenv/config';
+import { drizzle } from 'drizzle-orm/postgres';
 
-const db = drizzle();
+const db = drizzle(process.env.POSTGRES_URL!);
 ```
 
-If you need to provide your existing driver:
-
-```typescript
-import { sql } from '@vercel/postgres';
-import { drizzle } from 'drizzle-orm/vercel-postgres';
-
-const db = drizzle({ client: sql })
-```
-
-#### Step 7 - Query the database
+If you need to provide your existing pool:
 
 ```typescript
 import 'dotenv/config';
+import { drizzle, createPool } from 'drizzle-orm/postgres';
+
+const pool = createPool(process.env.POSTGRES_URL!);
+const db = drizzle({ client: pool });
+```
+
+Where TCP is not available, such as the Edge runtime, use HTTP. See [Drizzle <> Vercel Postgres](../connect-vercel-postgres.md).
+
+#### Step 7 - Query the database
+
+Let’s **update** the `src/index.ts` file with queries to create, read, update, and delete users
+
+```typescript
+import 'dotenv/config';
+import { drizzle } from 'drizzle-orm/postgres';
 import { eq } from 'drizzle-orm';
-import { drizzle } from 'drizzle-orm/vercel-postgres';
 import { users as usersTable } from './db/schema';
+  
+const db = drizzle(process.env.POSTGRES_URL!);
 
 async function main() {
-  const db = drizzle();
-
   const user: typeof usersTable.$inferInsert = {
     name: 'John',
     age: 30,
@@ -197,7 +202,7 @@ async function main() {
   console.log('User deleted!')
 }
 
-main();
+main().finally(() => db.$client.end());
 ```
 
 #### Step 8 - Run index.ts file
@@ -273,13 +278,13 @@ Read more about migration process in [documentation](../kit-overview.md).
 
 ```typescript
 import 'dotenv/config';
+import { drizzle } from 'drizzle-orm/postgres';
 import { eq } from 'drizzle-orm';
-import { drizzle } from 'drizzle-orm/vercel-postgres';
 import { users as usersTable } from './db/schema';
 
-async function main() {
-  const db = drizzle();
+const db = drizzle(process.env.POSTGRES_URL!);
 
+async function main() {
   const user: typeof usersTable.$inferInsert = {
     name: 'John',
     age: 30,
@@ -314,5 +319,5 @@ async function main() {
   console.log('User deleted!')
 }
 
-main();
+main().finally(() => db.$client.end());
 ```

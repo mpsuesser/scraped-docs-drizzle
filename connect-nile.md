@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/connect-nile
 title: "Connect Nile"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T09:36:01.084Z
+current_date: 2026-12-17T09:36:01.084Z
 ---
 
 ## Drizzle <> Nile
@@ -18,37 +18,33 @@ According to the **[official website](https://thenile.dev/)**, Nile is PostgreSQ
 
 Checkout official **[Nile + Drizzle Quickstart](https://www.thenile.dev/docs/getting-started/languages/drizzle)** and **[Migration](https://www.thenile.dev/docs/getting-started/schema_migrations/drizzle)** docs.
 
-You can use Nile with any of Drizzle’s Postgres drivers, we’ll be showing the use of `node-postgres` below.
+You can use Nile with any of Drizzle’s Postgres drivers. The examples below use Drizzle Postgres, the driver that ships inside `drizzle-orm`. For `node-postgres`, see [Other drivers](#other-drivers).
+
+## Drizzle Postgres driver
 
 #### Step 1 - Install packages
 
 ```shell
-npm i drizzle-orm@rc pg
+npm i drizzle-orm@rc
 npm i -D drizzle-kit@rc
 ```
 
 #### Step 2 - Initialize the driver and make a query
 
 ```typescript
-// Make sure to install the 'pg' package
-import { drizzle } from 'drizzle-orm/node-postgres'
+import { drizzle } from 'drizzle-orm/postgres';
 
-const db = drizzle(process.env.NILEDB_URL);
+const db = drizzle(process.env.NILEDB_URL!);
 
 const response = await db.select().from(...);
 ```
 
-If you need to provide your existing driver:
+If you need to provide your existing pool:
 
 ```typescript
-// Make sure to install the 'pg' package
-import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
+import { drizzle, createPool } from 'drizzle-orm/postgres';
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-});
-
+const pool = createPool(process.env.NILEDB_URL!);
 const db = drizzle({ client: pool });
 
 const response = await db.select().from(...);
@@ -63,12 +59,12 @@ In order to set the tenant context, we wrap each query in a transaction that set
 The tenant ID can simply be passed into the wrapper as an argument:
 
 ```typescript
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle } from 'drizzle-orm/postgres';
 import { todosTable, tenants } from "./db/schema";
 import { sql } from 'drizzle-orm';
 import 'dotenv/config';
 
-const db = drizzle(process.env.NILEDB_URL);
+const db = drizzle(process.env.NILEDB_URL!);
 
 function tenantDB<T>(tenantId: string, cb: (tx: any) => T | Promise<T>): Promise<T> {
   return db.transaction(async (tx) => {
@@ -94,12 +90,12 @@ console.log(response);
 If you are using a web framwork that supports it, you can set up [AsyncLocalStorage](https://nodejs.org/api/async_context.html) and use middleware to populate it with the tenant ID. In this case, your Drizzle client setup will be:
 
 ```typescript
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle } from 'drizzle-orm/postgres';
 import dotenv from "dotenv/config";
 import { sql } from "drizzle-orm";
 import { AsyncLocalStorage } from "async_hooks";
 
-export const db = drizzle(process.env.NILEDB_URL);
+export const db = drizzle(process.env.NILEDB_URL!);
 export const tenantContext = new AsyncLocalStorage<string | undefined>();
 
 export function tenantDB<T>(cb: (tx: any) => T | Promise<T>): Promise<T> {
@@ -141,3 +137,45 @@ app.get("/api/tenants/:tenantId/todos", async (c) => {
     return c.json(todos);
 });
 ```
+
+## Other drivers
+
+### node-postgres
+
+The [Drizzle Postgres driver](#drizzle-postgres-driver) connects without the `pg` package.
+
+#### Step 1 - Install packages
+
+```shell
+npm i drizzle-orm@rc pg
+npm i -D drizzle-kit@rc @types/pg
+```
+
+#### Step 2 - Initialize the driver and make a query
+
+```typescript
+// Make sure to install the 'pg' package
+import { drizzle } from 'drizzle-orm/node-postgres'
+
+const db = drizzle(process.env.NILEDB_URL);
+
+const response = await db.select().from(...);
+```
+
+If you need to provide your existing driver:
+
+```typescript
+// Make sure to install the 'pg' package
+import { drizzle } from "drizzle-orm/node-postgres";
+import { Pool } from "pg";
+
+const pool = new Pool({
+  connectionString: process.env.NILEDB_URL,
+});
+
+const db = drizzle({ client: pool });
+
+const response = await db.select().from(...);
+```
+
+The tenant context examples above work the same way with `node-postgres`: change the import to `drizzle-orm/node-postgres`.

@@ -2,60 +2,15 @@
 url: https://orm.drizzle.team/docs/connect-overview
 title: "Connect Overview"
 description: ""
-access_date: 2026-11-21T11:11:39.779Z
-current_date: 2026-11-21T11:11:39.779Z
+access_date: 2026-12-17T09:36:01.084Z
+current_date: 2026-12-17T09:36:01.084Z
 ---
-
-[v1.0](https://orm.drizzle.team/roadmap)
-
-[
-
-99.6%
-
-](https://orm.drizzle.team/roadmap)
-
-[
-
-Benchmarks
-
-](https://orm.drizzle.team/benchmarks)[
-
-Extension
-
-](https://driz.link/extension)[
-
-Studio
-
-](https://orm.drizzle.team/drizzle-studio/overview)[
-
-Studio Package
-
-](https://github.com/drizzle-team/drizzle-studio-npm)[
-
-Gateway
-
-](https://gateway.drizzle.team/)[
-
-Drizzle Run
-
-](https://drizzle.run/)
-
-Our goodies!
-
-Product by Drizzle Team
-
-[
-
-One Dollar Stats $1 per mo web analytics
-
-christmas  
-deal
-
-](https://driz.link/onedollarstats)
 
 ## Database connection with Drizzle
 
 Use these PostgreSQL drivers and providers with Drizzle ORM.
+
+Drizzle has its own PostgreSQL driver, Drizzle Postgres (`drizzle-orm/postgres`). It ships inside `drizzle-orm` and works with PostgreSQL, Neon, Supabase, PlanetScale Postgres, Prisma Postgres, PGlite, AWS Data API and other providers. Each page below shows it first, and then the other drivers you can use.
 
 ## PostgreSQL connection docs
 

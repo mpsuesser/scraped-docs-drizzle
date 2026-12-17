@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/connect-appwrite-postgres
 title: "Connect Appwrite Postgres"
 description: ""
-access_date: 2026-09-18T11:13:17.168Z
-current_date: 2026-09-18T11:13:17.168Z
+access_date: 2026-12-17T09:36:01.084Z
+current_date: 2026-12-17T09:36:01.084Z
 ---
 
 ## Drizzle <> Appwrite Postgres
@@ -15,7 +15,7 @@ This guide assumes familiarity with:
 - Appwrite PostgreSQL connections - [docs](https://appwrite.io/docs/products/databases/postgresql/connections)
 - Drizzle PostgreSQL drivers - [docs](get-started-postgresql.md)
 
-Appwrite offers dedicated, native PostgreSQL databases that you connect to directly over TLS. There is no Appwrite-specific driver or abstraction layer, so you can use Drizzle with either the [`node-postgres`](https://node-postgres.com/) or [`postgres.js`](https://github.com/porsager/postgres) driver, the same way you would with any PostgreSQL server.
+Appwrite offers dedicated, native PostgreSQL databases that you connect to directly over TLS. There is no Appwrite-specific driver or abstraction layer, so you connect the same way you would to any PostgreSQL server: with Drizzle Postgres, the driver that ships inside `drizzle-orm`, or with [`node-postgres`](https://node-postgres.com/) or [`postgres.js`](https://github.com/porsager/postgres) (see [Other drivers](#other-drivers)).
 
 To get your connection string, open your database in the Appwrite Console and click **Credentials**. The **Drizzle** tab contains a ready-made snippet, and the **DSN** and **.env** tabs contain the raw connection string. You can also fetch it from the Appwrite API with `postgresql.get()`. The connection string already includes `sslmode=require`, so no extra TLS configuration is needed.
 
@@ -23,38 +23,31 @@ To get your connection string, open your database in the Appwrite Console and cl
 DATABASE_URL="postgresql://admin:<password>@db-<hash>.<region>.appwrite.center:5432/<database>?sslmode=require"
 ```
 
+## Drizzle Postgres driver
+
 #### Step 1 - Install packages
 
-node-postgres (pg)
-
-postgres.js
-
 ```shell
-npm i drizzle-orm@rc pg
+npm i drizzle-orm@rc
 npm i -D drizzle-kit@rc
 ```
 
 #### Step 2 - Initialize the driver and make a query
 
 ```typescript
-// Make sure to install the 'pg' package
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle } from 'drizzle-orm/postgres';
 
-const db = drizzle(process.env.DATABASE_URL);
+const db = drizzle(process.env.DATABASE_URL!);
 
 const result = await db.execute('select 1');
 ```
 
-If you need to provide your existing drivers:
+If you need to provide your existing pool:
 
 ```typescript
-// Make sure to install the 'pg' package
-import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
+import { drizzle, createPool } from 'drizzle-orm/postgres';
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-});
+const pool = createPool(process.env.DATABASE_URL!);
 const db = drizzle({ client: pool });
 
 const result = await db.execute('select 1');
@@ -84,9 +77,54 @@ export default defineConfig({
 });
 ```
 
+The pooler defaults to **transaction mode**, which does not keep a backend connection across statements, so server-side prepared statements are unavailable. Drizzle Postgres detects the pooler on port `6432` and turns off prepared statements and pipelining, so the code above works with both URLs.
+
+If you rely on advisory locks, `LISTEN` / `NOTIFY`, temporary tables or `SET LOCAL`, switch the pooler to session mode or use the direct port.
+
+## Other drivers
+
+You can also connect with `node-postgres` or `postgres.js`. The [Drizzle Postgres driver](#drizzle-postgres-driver) connects without these packages.
+
+#### Step 1 - Install packages
+
+node-postgres (pg)
+
+postgres.js
+
+```shell
+npm i drizzle-orm@rc pg
+npm i -D drizzle-kit@rc @types/pg
+```
+
+#### Step 2 - Initialize the driver and make a query
+
+```typescript
+// Make sure to install the 'pg' package
+import { drizzle } from 'drizzle-orm/node-postgres';
+
+const db = drizzle(process.env.DATABASE_URL);
+
+const result = await db.execute('select 1');
+```
+
+If you need to provide your existing drivers:
+
+```typescript
+// Make sure to install the 'pg' package
+import { drizzle } from "drizzle-orm/node-postgres";
+import { Pool } from "pg";
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+});
+const db = drizzle({ client: pool });
+
+const result = await db.execute('select 1');
+```
+
 IMPORTANT
 
-The pooler defaults to **transaction mode**, which does not keep a backend connection across statements, so server-side prepared statements are unavailable. With `postgres.js`, build the client yourself with `prepare: false` when connecting through the pooler:
+With `postgres.js`, build the client yourself with `prepare: false` when connecting through the transaction-mode pooler:
 
 ```typescript
 import { drizzle } from 'drizzle-orm/postgres-js';
@@ -95,5 +133,3 @@ import postgres from 'postgres';
 const queryClient = postgres(process.env.DATABASE_URL, { prepare: false });
 const db = drizzle({ client: queryClient });
 ```
-
-If you rely on prepared statements, advisory locks, `LISTEN` / `NOTIFY`, temporary tables or `SET LOCAL`, switch the pooler to session mode or use the direct port.

@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/get-started/postgresql-new
 title: "Postgresql New"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T09:36:01.084Z
+current_date: 2026-12-17T09:36:01.084Z
 ---
 
 ## Get Started with Drizzle and PostgreSQL
@@ -12,11 +12,8 @@ This guide assumes familiarity with:
 
 - **dotenv** - package for managing environment variables - [read here](https://www.npmjs.com/package/dotenv)
 - **tsx** - package for running TypeScript files - [read here](https://tsx.hirok.io/)
-- **node-postgres** - package for querying your PostgreSQL database - [read here](https://node-postgres.com/)
 
-Drizzle has native support for PostgreSQL connections with the `node-postgres` and `postgres.js` drivers.
-
-We will use `node-postgres` for this get started example. But if you want to find more ways to connect to postgresql check our [PostgreSQL Connection](../get-started-postgresql.md) page
+For other ways to connect to PostgreSQL, see the [PostgreSQL Connection](../get-started-postgresql.md) page.
 
 #### Basic file structure
 
@@ -35,11 +32,11 @@ This is the basic file structure of the project. In the `src/db` directory, we h
  └ 📜 tsconfig.json
 ```
 
-#### Step 1 - Install node-postgres package
+#### Step 1 - Install packages
 
 ```shell
-npm i drizzle-orm@rc pg dotenv
-npm i -D drizzle-kit@rc tsx @types/pg
+npm i drizzle-orm@rc dotenv
+npm i -D drizzle-kit@rc tsx
 ```
 
 #### Step 2 - Setup connection variables
@@ -62,7 +59,7 @@ Create a `index.ts` file in the `src` directory and initialize the connection:
 
 ```typescript
 import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle } from 'drizzle-orm/postgres';
 
 const db = drizzle(process.env.DATABASE_URL!);
 ```
@@ -136,7 +133,7 @@ Let’s **update** the `src/index.ts` file with queries to create, read, update,
 
 ```typescript
 import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle } from 'drizzle-orm/postgres';
 import { eq } from 'drizzle-orm';
 import { usersTable } from './db/schema';
   
@@ -175,7 +172,7 @@ async function main() {
   console.log('User deleted!')
 }
 
-main();
+main().finally(() => db.$client.end());
 ```
 
 #### Step 8 - Run index.ts file

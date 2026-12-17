@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/get-started/xata-new
 title: "Xata New"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T09:36:01.084Z
+current_date: 2026-12-17T09:36:01.084Z
 ---
 
 ## Get Started with Drizzle and Xata
@@ -31,10 +31,10 @@ This is the basic file structure of the project. In the `src/db` directory, we h
  └ 📜 tsconfig.json
 ```
 
-#### Step 1 - Install postgres package
+#### Step 1 - Install packages
 
 ```shell
-npm i drizzle-orm@rc postgres dotenv
+npm i drizzle-orm@rc dotenv
 npm i -D drizzle-kit@rc tsx
 ```
 
@@ -53,27 +53,20 @@ You can obtain a connection string by following the [Xata documentation](https:/
 Create a `index.ts` file in the `src` directory and initialize the connection:
 
 ```typescript
-import { drizzle } from 'drizzle-orm'
+import 'dotenv/config';
+import { drizzle } from 'drizzle-orm/postgres';
 
-async function main() {
-    const db = drizzle('postgres-js', process.env.DATABASE_URL);
-}
-
-main();
+const db = drizzle(process.env.DATABASE_URL!);
 ```
 
-If you need a synchronous connection, you can use our additional connection API, where you specify a driver connection and pass it to the Drizzle instance.
+If you need to provide your existing pool:
 
 ```typescript
-import { drizzle } from 'drizzle-orm/postgres-js'
-import postgres from 'postgres'
+import 'dotenv/config';
+import { drizzle, createPool } from 'drizzle-orm/postgres';
 
-async function main() {
-    const client = postgres(process.env.DATABASE_URL)
-    const db = drizzle({ client });
-}
-
-main();
+const pool = createPool(process.env.DATABASE_URL!);
+const db = drizzle({ client: pool });
 ```
 
 #### Step 4 - Create a table
@@ -145,7 +138,7 @@ Let’s **update** the `src/index.ts` file with queries to create, read, update,
 
 ```typescript
 import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/postgres-js';
+import { drizzle } from 'drizzle-orm/postgres';
 import { eq } from 'drizzle-orm';
 import { usersTable } from './db/schema';
   
@@ -184,7 +177,7 @@ async function main() {
   console.log('User deleted!')
 }
 
-main();
+main().finally(() => db.$client.end());
 ```
 
 #### Step 8 - Run index.ts file

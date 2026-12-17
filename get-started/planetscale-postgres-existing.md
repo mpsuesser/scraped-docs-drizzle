@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/get-started/planetscale-postgres-existing
 title: "Planetscale Postgres Existing"
 description: ""
-access_date: 2026-11-19T10:11:18.636Z
-current_date: 2026-11-19T10:11:18.636Z
+access_date: 2026-12-17T09:36:01.084Z
+current_date: 2026-12-17T09:36:01.084Z
 ---
 
 ## Get Started with Drizzle and PlanetScale Postgres in existing project
@@ -13,13 +13,12 @@ This guide assumes familiarity with:
 - **dotenv** - package for managing environment variables - [read here](https://www.npmjs.com/package/dotenv)
 - **tsx** - package for running TypeScript files - [read here](https://tsx.hirok.io/)
 - **PlanetScale Postgres** - PostgreSQL database platform - [read here](https://planetscale.com/docs/postgres)
-- **node-postgres** - package for querying your PostgreSQL database - [read here](https://node-postgres.com/)
 
 PlanetScale also offers MySQL
 
 Looking for MySQL? Check out our [PlanetScale MySQL guide](planetscale-existing.md)
 
-PlanetScale offers both MySQL (Vitess) and PostgreSQL databases. This guide covers connecting to PlanetScale Postgres using the standard `node-postgres` driver.
+PlanetScale offers both MySQL (Vitess) and PostgreSQL databases. This guide covers connecting to PlanetScale Postgres.
 
 For detailed instructions on creating a PlanetScale Postgres database and obtaining credentials, see the [PlanetScale Postgres documentation](https://planetscale.com/docs/postgres/tutorials/planetscale-postgres-drizzle).
 
@@ -40,11 +39,11 @@ This is the basic file structure of the project. In the `src/db` directory, we h
  └ 📜 tsconfig.json
 ```
 
-#### Step 1 - Install node-postgres package
+#### Step 1 - Install packages
 
 ```shell
-npm i drizzle-orm@rc pg dotenv
-npm i -D drizzle-kit@rc tsx @types/pg
+npm i drizzle-orm@rc dotenv
+npm i -D drizzle-kit@rc tsx
 ```
 
 #### Step 2 - Setup connection variables
@@ -147,7 +146,7 @@ Create a `index.ts` file in the `src` directory and initialize the connection:
 
 ```typescript
 import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle } from 'drizzle-orm/postgres';
 
 const db = drizzle(process.env.DATABASE_URL!);
 ```
@@ -157,7 +156,7 @@ Connection ports
 PlanetScale Postgres supports two connection ports:
 
 - **Port 5432** — Direct connection to PostgreSQL. Total connections are limited by your cluster’s `max_connections` setting.
-- **Port 6432** — Connection via PgBouncer for connection pooling. Recommended when you have many simultaneous connections.
+- **Port 6432** — Connection via PgBouncer for connection pooling. Recommended when you have many simultaneous connections. Drizzle detects it, and the same code works on both ports.
 
 #### Step 7 - Query the database
 
@@ -165,7 +164,7 @@ Let’s **update** the `src/index.ts` file with queries to create, read, update,
 
 ```typescript
 import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle } from 'drizzle-orm/postgres';
 import { eq } from 'drizzle-orm';
 import { users as usersTable } from './db/schema';
   
@@ -204,7 +203,7 @@ async function main() {
   console.log('User deleted!')
 }
 
-main();
+main().finally(() => db.$client.end());
 ```
 
 #### Step 8 - Run index.ts file
@@ -280,7 +279,7 @@ Read more about migration process in [documentation](../kit-overview.md).
 
 ```typescript
 import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle } from 'drizzle-orm/postgres';
 import { eq } from 'drizzle-orm';
 import { users as usersTable } from './db/schema';
 
@@ -321,5 +320,5 @@ async function main() {
   console.log('User deleted!')
 }
 
-main();
+main().finally(() => db.$client.end());
 ```

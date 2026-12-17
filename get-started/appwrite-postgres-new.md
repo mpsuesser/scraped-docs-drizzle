@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/get-started/appwrite-postgres-new
 title: "Appwrite Postgres New"
 description: ""
-access_date: 2026-09-18T11:13:17.168Z
-current_date: 2026-09-18T11:13:17.168Z
+access_date: 2026-12-17T09:36:01.084Z
+current_date: 2026-12-17T09:36:01.084Z
 ---
 
 ## Get Started with Drizzle and Appwrite Postgres
@@ -13,13 +13,12 @@ This guide assumes familiarity with:
 - **dotenv** - package for managing environment variables - [read here](https://www.npmjs.com/package/dotenv)
 - **tsx** - package for running TypeScript files - [read here](https://tsx.hirok.io/)
 - **Appwrite Postgres** - native PostgreSQL database by Appwrite - [read here](https://appwrite.io/docs/products/databases/postgresql)
-- **node-postgres** - package for querying your PostgreSQL database - [read here](https://node-postgres.com/)
 
 Appwrite also offers MySQL
 
 Looking for MySQL? Check out our [Appwrite MySQL guide](appwrite-mysql-new.md)
 
-Appwrite offers dedicated, native PostgreSQL databases that you connect to directly over TLS. There is no Appwrite-specific driver, so this guide uses the standard `node-postgres` driver.
+Appwrite offers dedicated, native PostgreSQL databases that you connect to directly over TLS.
 
 For detailed instructions on creating an Appwrite Postgres database, see the [Appwrite PostgreSQL documentation](https://appwrite.io/docs/products/databases/postgresql).
 
@@ -40,11 +39,11 @@ This is the basic file structure of the project. In the `src/db` directory, we h
  └ 📜 tsconfig.json
 ```
 
-#### Step 1 - Install node-postgres package
+#### Step 1 - Install packages
 
 ```shell
-npm i drizzle-orm@rc pg dotenv
-npm i -D drizzle-kit@rc tsx @types/pg
+npm i drizzle-orm@rc dotenv
+npm i -D drizzle-kit@rc tsx
 ```
 
 #### Step 2 - Setup connection variables
@@ -65,7 +64,7 @@ Create a `index.ts` file in the `src` directory and initialize the connection:
 
 ```typescript
 import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle } from 'drizzle-orm/postgres';
 
 const db = drizzle(process.env.DATABASE_URL!);
 ```
@@ -75,7 +74,7 @@ Connection ports
 Appwrite Postgres supports two connection ports on the same hostname:
 
 - **Port 5432** — Direct connection to the PostgreSQL engine. Use it for Drizzle Kit migrations and introspection.
-- **Port 6432** — Connection via the [connection pooler](https://appwrite.io/docs/products/databases/postgresql/connection-pooling) in transaction mode. Recommended for serverless and edge environments. See the [Appwrite Postgres connection guide](../connect-appwrite-postgres.md#connection-pooling-for-serverless) for details.
+- **Port 6432** — Connection via the [connection pooler](https://appwrite.io/docs/products/databases/postgresql/connection-pooling) in transaction mode. Recommended for serverless and edge environments. Drizzle detects it and turns off prepared statements. See the [Appwrite Postgres connection guide](../connect-appwrite-postgres.md#connection-pooling-for-serverless) for details.
 
 #### Step 4 - Create a table
 
@@ -146,7 +145,7 @@ Let’s **update** the `src/index.ts` file with queries to create, read, update,
 
 ```typescript
 import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle } from 'drizzle-orm/postgres';
 import { eq } from 'drizzle-orm';
 import { usersTable } from './db/schema';
   
@@ -185,7 +184,7 @@ async function main() {
   console.log('User deleted!')
 }
 
-main();
+main().finally(() => db.$client.end());
 ```
 
 #### Step 8 - Run index.ts file

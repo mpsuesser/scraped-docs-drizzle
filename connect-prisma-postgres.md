@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/connect-prisma-postgres
 title: "Connect Prisma Postgres"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T09:36:01.084Z
+current_date: 2026-12-17T09:36:01.084Z
 ---
 
 ## Drizzle <> Prisma Postgres
@@ -17,9 +17,45 @@ This guide assumes familiarity with:
 
 Prisma Postgres is a serverless database built on [unikernels](https://www.prisma.io/blog/announcing-prisma-postgres-early-access). It has a large free tier, [operation-based pricing](https://www.prisma.io/blog/operations-based-billing) and no cold starts.
 
-You can connect to it using either the [`node-postgres`](https://node-postgres.com/) or [`postgres.js`](https://github.com/porsager/postgres) drivers for PostgreSQL.
+Connect with Drizzle Postgres, the driver that ships inside `drizzle-orm`. You can also use [`node-postgres`](https://node-postgres.com/) or [`postgres.js`](https://github.com/porsager/postgres), see [Other drivers](#other-drivers).
 
 Prisma Postgres also has a [serverless driver](https://www.prisma.io/docs/postgres/database/serverless-driver) that will be supported with Drizzle ORM in the future.
+
+## Drizzle Postgres driver
+
+#### Step 1 - Install packages
+
+```shell
+npm i drizzle-orm@rc
+npm i -D drizzle-kit@rc
+```
+
+#### Step 2 - Initialize the driver and make a query
+
+```typescript
+import { drizzle } from 'drizzle-orm/postgres';
+
+const db = drizzle(process.env.DATABASE_URL!);
+
+const result = await db.execute('select 1');
+```
+
+If you need to provide your existing pool:
+
+```typescript
+import { drizzle, createPool } from 'drizzle-orm/postgres';
+
+const pool = createPool(process.env.DATABASE_URL!);
+const db = drizzle({ client: pool });
+
+const result = await db.execute('select 1');
+```
+
+The pooled host of Prisma Postgres, `pooled.db.prisma.io`, runs a transaction-mode pooler. Drizzle Postgres detects it and turns off prepared statements, so the same code works with the direct and the pooled connection string.
+
+## Other drivers
+
+You can also connect with `node-postgres` or `postgres.js`. The [Drizzle Postgres driver](#drizzle-postgres-driver) connects without these packages.
 
 #### Step 1 - Install packages
 
@@ -29,7 +65,7 @@ postgres.js
 
 ```shell
 npm i drizzle-orm@rc pg
-npm i -D drizzle-kit@rc
+npm i -D drizzle-kit@rc @types/pg
 ```
 
 #### Step 2 - Initialize the driver and make a query

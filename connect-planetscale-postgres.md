@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/connect-planetscale-postgres
 title: "Connect Planetscale Postgres"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T09:36:01.084Z
+current_date: 2026-12-17T09:36:01.084Z
 ---
 
 ## Drizzle <> PlanetScale Postgres
@@ -20,12 +20,38 @@ For PlanetScale MySQL, see the [PlanetScale MySQL connection guide](mysql/connec
 
 With Drizzle ORM you can connect to PlanetScale Postgres using:
 
-- The standard `node-postgres` driver
-- The `@neondatabase/serverless` driver for serverless environments
+- Drizzle Postgres, the driver that ships inside `drizzle-orm`
+- The `node-postgres` driver, see [Other drivers](#other-drivers)
+- The `@neondatabase/serverless` driver for serverless environments, see [Other drivers](#other-drivers)
 
 For detailed instructions on creating a PlanetScale Postgres database and obtaining credentials, see the [PlanetScale Postgres documentation](https://planetscale.com/docs/postgres/tutorials/planetscale-postgres-drizzle).
 
-## node-postgres
+## Drizzle Postgres driver
+
+#### Step 1 - Install packages
+
+```shell
+npm i drizzle-orm@rc
+npm i -D drizzle-kit@rc
+```
+
+#### Step 2 - Initialize the driver and make a query
+
+```typescript
+import { drizzle } from 'drizzle-orm/postgres';
+
+const db = drizzle(process.env.DATABASE_URL!);
+
+const result = await db.execute('select 1');
+```
+
+Drizzle Postgres detects PlanetScale’s PgBouncer on port `6432`. PlanetScale’s PgBouncer keeps prepared statements and accepts pipelined queries, so the driver keeps both on.
+
+## Other drivers
+
+### node-postgres
+
+The [Drizzle Postgres driver](#drizzle-postgres-driver) connects without the `pg` package.
 
 #### Step 1 - Install packages
 
@@ -44,7 +70,7 @@ const db = drizzle(process.env.DATABASE_URL);
 const result = await db.execute('select 1');
 ```
 
-## Neon serverless driver
+### Neon serverless driver
 
 PlanetScale Postgres also supports connections via the [Neon serverless driver](https://planetscale.com/docs/postgres/connecting/neon-serverless-driver). This is a good option for serverless environments like Vercel Functions, Cloudflare Workers, or AWS Lambda.
 

@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/get-started/neon-new
 title: "Neon New"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T09:36:01.084Z
+current_date: 2026-12-17T09:36:01.084Z
 ---
 
 ## Get Started with Drizzle and Neon
@@ -14,11 +14,9 @@ This guide assumes familiarity with:
 - **tsx** - package for running TypeScript files - [read here](https://tsx.hirok.io/)
 - **Neon** - serverless Postgres platform - [read here](https://neon.tech/docs/introduction)
 
-Drizzle has native support for Neon connections with the `neon-http` and `neon-websockets` drivers. These use the **neon-serverless** driver under the hood.
+Drizzle connects to Neon over HTTP or WebSockets, so you can query Neon from serverless environments without TCP. Querying over HTTP is faster for single, non-interactive transactions.
 
-With the `neon-http` and `neon-websockets` drivers, you can access a Neon database from serverless environments over HTTP or WebSockets instead of TCP. Querying over HTTP is faster for single, non-interactive transactions.
-
-If you need session or interactive transaction support, or a fully compatible drop-in replacement for the `pg` driver, you can use the WebSocket-based `neon-serverless` driver. You can connect to a Neon database directly using [Postgres](postgresql-new.md)
+If you need session or interactive transaction support, use WebSockets. You can also connect to a Neon database over TCP, as in the [PostgreSQL guide](postgresql-new.md).
 
 #### Basic file structure
 
@@ -37,10 +35,10 @@ This is the basic file structure of the project. In the `src/db` directory, we h
  └ 📜 tsconfig.json
 ```
 
-#### Step 1 - Install @neondatabase/serverless package
+#### Step 1 - Install packages
 
 ```shell
-npm i drizzle-orm@rc @neondatabase/serverless dotenv
+npm i drizzle-orm@rc dotenv
 npm i -D drizzle-kit@rc tsx
 ```
 
@@ -57,20 +55,13 @@ DATABASE_URL=
 Create a `index.ts` file in the `src` directory and initialize the connection:
 
 ```typescript
-import { drizzle } from 'drizzle-orm/neon-http';
+import 'dotenv/config';
+import { drizzle } from 'drizzle-orm/postgres/neon-http';
 
-const db = drizzle(process.env.DATABASE_URL);
+const db = drizzle(process.env.DATABASE_URL!);
 ```
 
-If you need a synchronous connection, you can use our additional connection API, where you specify a driver connection and pass it to the Drizzle instance.
-
-```typescript
-import { neon } from '@neondatabase/serverless';
-import { drizzle } from 'drizzle-orm/neon-http';
-
-const sql = neon(process.env.DATABASE_URL!);
-const db = drizzle({ client: sql });
-```
+This guide uses Neon HTTP. Use Neon WebSockets when you need interactive transactions. WebSockets use the global `WebSocket` of Node.js 22, Bun, Deno and Cloudflare Workers. For Node.js 20 and other options, see [Drizzle <> Neon](../connect-neon.md).
 
 #### Step 4 - Create a table
 
@@ -141,7 +132,7 @@ Let’s **update** the `src/index.ts` file with queries to create, read, update,
 
 ```typescript
 import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/neon-http';
+import { drizzle } from 'drizzle-orm/postgres/neon-http';
 import { eq } from 'drizzle-orm';
 import { usersTable } from './db/schema';
   
@@ -180,7 +171,7 @@ async function main() {
   console.log('User deleted!')
 }
 
-main();
+main().finally(() => db.$client.end());
 ```
 
 #### Step 8 - Run index.ts file

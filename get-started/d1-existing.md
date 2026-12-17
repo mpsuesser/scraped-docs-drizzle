@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/get-started/d1-existing
 title: "D1 Existing"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-17T09:36:01.084Z
+current_date: 2026-12-17T09:36:01.084Z
 ---
 
 ## Get Started with Drizzle and D1 in existing project
@@ -35,7 +35,7 @@ This is the basic file structure of the project. In the `src/db` directory, we h
 #### Step 1 - Install required package
 
 ```shell
-npm i drizzle-orm@rc  dotenv
+npm i drizzle-orm@rc dotenv
 npm i -D drizzle-kit@rc tsx
 ```
 

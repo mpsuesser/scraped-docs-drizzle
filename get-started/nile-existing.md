@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/get-started/nile-existing
 title: "Nile Existing"
 description: ""
-access_date: 2026-11-19T10:11:18.636Z
-current_date: 2026-11-19T10:11:18.636Z
+access_date: 2026-12-17T09:36:01.084Z
+current_date: 2026-12-17T09:36:01.084Z
 ---
 
 ## Get Started with Drizzle and Nile in existing project
@@ -31,11 +31,11 @@ This is the basic file structure of the project. In the `src/db` directory, we h
  └ 📜 tsconfig.json
 ```
 
-#### Step 1 - Install postgres package
+#### Step 1 - Install packages
 
 ```shell
-npm i drizzle-orm@rc pg dotenv
-npm i -D drizzle-kit@rc tsx @types/pg
+npm i drizzle-orm@rc dotenv
+npm i -D drizzle-kit@rc tsx
 ```
 
 #### Step 2 - Setup connection variables
@@ -147,7 +147,7 @@ Create a `index.ts` file in the `src` directory and initialize the connection:
 
 ```typescript
 import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle } from 'drizzle-orm/postgres';
 
 const db = drizzle(process.env.NILEDB_URL!);
 ```
@@ -162,7 +162,7 @@ Let’s **update** the `src/index.ts` file with queries to create, read, update,
 
 ```typescript
 import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle } from 'drizzle-orm/postgres';
 import { eq, sql } from 'drizzle-orm';
 import { tenants as tenantsTable, todos as todosTable } from './db/schema';
   
@@ -211,7 +211,7 @@ async function main() {
   console.log('Todo deleted!')
 }
 
-main();
+main().finally(() => db.$client.end());
 ```
 
 #### Step 8 - Run index.ts file
