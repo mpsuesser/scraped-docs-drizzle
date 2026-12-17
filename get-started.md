@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/get-started
 title: "Get Started"
 description: ""
-access_date: 2026-12-17T18:26:47.512Z
-current_date: 2026-12-17T18:26:47.512Z
+access_date: 2026-12-17T19:16:47.214Z
+current_date: 2026-12-17T19:16:47.214Z
 ---
 
 PostgreSQL
@@ -28,10 +28,6 @@ Seeding
 
 [Overview](seed-overview.md) [Generators](seed-functions.md) [Versioning](seed-versioning.md) [Query](rqb.md) [Select](select.md) [Insert](insert.md) [Update](update.md) [Delete](delete.md) [Filters](operators.md) [Utils](query-utils.md) [Joins](joins.md) [Aliases](aliases.md) [Magic sql operator](sql.md) [SQL comments](sql-comments.md)
 
-Batch API
-
-[`.batch()`](batch.md) [`.pipeline()`](pipeline.md) [`.parallel()`](parallel.md) [Bulk inserts & updates](bulk-inserts-updates.md)
-
 Realtime
 
 [Overview](realtime-overview.md) [Queries](realtime-queries.md) [Server setup](realtime-server-setup.md) [Live collections](realtime-live-collections.md)
@@ -42,7 +38,7 @@ Performance
 
 Advanced
 
-[Set Operations](set-operations.md) [Generated Columns](generated-columns.md) [Transactions](transactions.md) [Cache](cache.md) [Dynamic query building](dynamic-query-building.md) [Read Replicas](read-replicas.md) [Custom types](custom-types.md) [Codecs](codecs.md) [JIT mappers](jit-mappers.md) [Goodies](goodies.md)
+[Set Operations](set-operations.md) [Generated Columns](generated-columns.md) [Transactions](transactions.md) [`.batch()`](batch.md) [`.pipeline()`](pipeline.md) [`.parallel()`](parallel.md) [Bulk inserts & updates](bulk-inserts-updates.md) [Cache](cache.md) [Dynamic query building](dynamic-query-building.md) [Read Replicas](read-replicas.md) [Custom types](custom-types.md) [Codecs](codecs.md) [JIT mappers](jit-mappers.md) [Goodies](goodies.md)
 
 Validations
 

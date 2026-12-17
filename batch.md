@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/batch
 title: "Batch"
 description: ""
-access_date: 2026-12-17T18:26:47.512Z
-current_date: 2026-12-17T18:26:47.512Z
+access_date: 2026-12-17T19:16:47.214Z
+current_date: 2026-12-17T19:16:47.214Z
 ---
 
 ## .batch()
@@ -29,7 +29,31 @@ const response = await db.batch([
 console.log(response[0]); // [{ stock: 20 }] if the product started at zero
 ```
 
-The driver sends the batch in one round trip and returns results in input order.
+Drizzle wraps the statements in `BEGIN` and `COMMIT`, pipelines them in one round trip, and returns results in input order.
+
+How a batch runs
+
+Drizzle writes `BEGIN`, every statement and `COMMIT` to the connection without waiting for each reply, then reads the replies in order. The batch costs one network round trip, however many statements it has.
+
+```plaintext
+┌──────────────────────────┐
+│ ~ db.batch([...])        │
+└─┬────────────────────────┘
+  │                                                ┌──────────────────────┐
+  └ Pipeline in one round trip:                    │                      │
+      BEGIN                                   ---> │                      │
+      UPDATE "products" SET ...               ---> │                      │
+      INSERT INTO "stock_receipts" ...        ---> │       DATABASE       │
+      COMMIT                                  ---> │                      │
+                                                   │                      │
+  ┌ Results in input order                 <------ │                      │
+  │                                                │                      │
+  │                                                └──────────────────────┘
+  v
+  response
+```
+
+If the `INSERT` fails, PostgreSQL doesn’t run the statements after it and turns `COMMIT` into a rollback, so the stock update is undone too. `db.batch()` then rejects with the error.
 
 ## Transaction options
 
