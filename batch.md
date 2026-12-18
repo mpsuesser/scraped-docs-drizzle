@@ -2,17 +2,13 @@
 url: https://orm.drizzle.team/docs/batch
 title: "Batch"
 description: ""
-access_date: 2026-12-18T10:43:29.850Z
-current_date: 2026-12-18T10:43:29.850Z
+access_date: 2026-12-18T11:06:12.028Z
+current_date: 2026-12-18T11:06:12.028Z
 ---
 
 ## .batch()
 
-`db.batch()` runs all statements in one transaction. If one statement fails, PostgreSQL rolls back the whole batch.
-
-It is available on the Drizzle Postgres driver (`drizzle-orm/postgres`) and over [HTTP](#http-connections). To let each query commit on its own, use [`.pipeline()`](pipeline.md) or [`.parallel()`](parallel.md).
-
-In this example, if the insert fails on a unique constraint on `stockReceipts.id`, PostgreSQL rolls back the stock update.
+`drizzle-orm/postgres` drivers let you run several SQL statements in one transaction over one database round trip.
 
 How a batch runs over the wire
 
@@ -39,6 +35,10 @@ Drizzle wraps statements with `BEGIN` and `COMMIT` and pipelines them via 1 data
 If the `INSERT` fails, PostgreSQL doesn’t run the statements after it and turns `COMMIT` into a rollback, so the stock update is undone too. `db.batch()` then rejects with the error.
 
 ```ts
+import { drizzle } from 'drizzle-orm/postgres';
+
+const db = drizzle(process.env.DATABASE_URL!);
+
 const sku = 'usb-c-cable';
 const quantity = 20;
 
@@ -55,9 +55,16 @@ console.log(response[0]); // [{ stock: 20 }] if the product started at zero
 
 ## Transaction options
 
-Use `isolation` to control which changes from other transactions each query can see.
+Pass transaction options as the second argument. Options you leave out use the server’s defaults.
 
-At PostgreSQL’s default isolation level, `read committed`, the count can include a product inserted after the list was read. With `repeatable read`, both queries read from the same snapshot. [PostgreSQL transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
+| Option | Values | Description |
+| --- | --- | --- |
+| `isolation` | `'read uncommitted'`, `'read committed'`, `'repeatable read'`, `'serializable'` | Which changes from other transactions each query can see. PostgreSQL’s default is `read committed`. [Isolation levels](https://www.postgresql.org/docs/current/transaction-iso.html) |
+| `readOnly` | `boolean` | Run a read-only transaction. |
+| `deferrable` | `boolean` | In a read-only `serializable` transaction, wait for a safe snapshot. |
+| `snapshot` | `string` | Import a snapshot exported by another transaction that is still open, for example with `pg_export_snapshot()`. Requires `isolation: 'repeatable read'` or `'serializable'`. [Transaction options](https://www.postgresql.org/docs/current/sql-set-transaction.html) |
+
+In this example, `repeatable read` makes both queries read from the same snapshot. At `read committed`, the count can include a product inserted after the list was read.
 
 ```ts
 const [page, total] = await db.batch([
@@ -65,10 +72,6 @@ const [page, total] = await db.batch([
   db.$count(products),
 ], { isolation: 'repeatable read', readOnly: true });
 ```
-
-Set `readOnly: true` to run a read-only transaction. In a read-only `serializable` transaction, `deferrable: true` lets PostgreSQL wait for a safe snapshot.
-
-Use `snapshot` to import a snapshot exported by another transaction that is still open. This requires `repeatable read` or `serializable`. [PostgreSQL transaction options](https://www.postgresql.org/docs/current/sql-set-transaction.html)
 
 ## Metrics
 

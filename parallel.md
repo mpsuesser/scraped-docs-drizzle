@@ -2,17 +2,19 @@
 url: https://orm.drizzle.team/docs/parallel
 title: "Parallel"
 description: ""
-access_date: 2026-12-17T18:26:47.512Z
-current_date: 2026-12-17T18:26:47.512Z
+access_date: 2026-12-18T11:06:12.028Z
+current_date: 2026-12-18T11:06:12.028Z
 ---
 
 ## .parallel()
 
-`db.parallel()` runs independent queries concurrently across the pool. Like [`.pipeline()`](pipeline.md), it returns one settled result per query in input order, and a failed query doesn’t roll back the others.
-
-It is available on the Drizzle Postgres driver (`drizzle-orm/postgres`) and over [HTTP](#http-connections).
+`drizzle-orm/postgres` drivers let you run independent SQL statements concurrently across the connection pool.
 
 ```ts
+import { drizzle } from 'drizzle-orm/postgres';
+
+const db = drizzle(process.env.DATABASE_URL!);
+
 const [page, total] = await db.parallel([
   db.select().from(products).orderBy(products.sku).limit(25),
   db.$count(products),
@@ -26,7 +28,7 @@ const catalog = {
 };
 ```
 
-When the list and count need the same snapshot, use [`.batch()` with `repeatable read`](batch.md#transaction-options).
+Each query returns a settled result in input order. When the list and count need the same snapshot, use [`.batch()` with `repeatable read`](batch.md#transaction-options).
 
 ## Prepared queries
 

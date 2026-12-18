@@ -2,17 +2,19 @@
 url: https://orm.drizzle.team/docs/pipeline
 title: "Pipeline"
 description: ""
-access_date: 2026-12-17T18:26:47.512Z
-current_date: 2026-12-17T18:26:47.512Z
+access_date: 2026-12-18T11:06:12.028Z
+current_date: 2026-12-18T11:06:12.028Z
 ---
 
 ## .pipeline()
 
-`db.pipeline()` sends queries back-to-back on one connection. Each statement runs in its own transaction, so a failed query doesn’t roll back the others.
-
-It is available on the Drizzle Postgres driver (`drizzle-orm/postgres`) and over [HTTP](#http-connections). To commit all queries together or roll them all back, use [`.batch()`](batch.md). To run independent queries concurrently across the pool, use [`.parallel()`](parallel.md).
+`drizzle-orm/postgres` drivers let you explicitly pipeline several SQL statements over one database round trip.
 
 ```ts
+import { drizzle } from 'drizzle-orm/postgres';
+
+const db = drizzle(process.env.DATABASE_URL!);
+
 const [usb, hdmi] = await db.pipeline([
   db.update(products)
     .set({ stock: 19 })
