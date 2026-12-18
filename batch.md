@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/batch
 title: "Batch"
 description: ""
-access_date: 2026-12-17T19:16:47.214Z
-current_date: 2026-12-17T19:16:47.214Z
+access_date: 2026-12-18T10:43:29.850Z
+current_date: 2026-12-18T10:43:29.850Z
 ---
 
 ## .batch()
@@ -14,26 +14,9 @@ It is available on the Drizzle Postgres driver (`drizzle-orm/postgres`) and over
 
 In this example, if the insert fails on a unique constraint on `stockReceipts.id`, PostgreSQL rolls back the stock update.
 
-```ts
-const sku = 'usb-c-cable';
-const quantity = 20;
+How a batch runs over the wire
 
-const response = await db.batch([
-  db.update(products)
-    .set({ stock: sql\`${products.stock} + ${quantity}\` })
-    .where(eq(products.sku, sku))
-    .returning({ stock: products.stock }),
-  db.insert(stockReceipts).values({ id: 'receipt-1042', sku, quantity }),
-]);
-
-console.log(response[0]); // [{ stock: 20 }] if the product started at zero
-```
-
-Drizzle wraps the statements in `BEGIN` and `COMMIT`, pipelines them in one round trip, and returns results in input order.
-
-How a batch runs
-
-Drizzle writes `BEGIN`, every statement and `COMMIT` to the connection without waiting for each reply, then reads the replies in order. The batch costs one network round trip, however many statements it has.
+Drizzle wraps statements with `BEGIN` and `COMMIT` and pipelines them via 1 database roundtrip.
 
 ```plaintext
 ┌──────────────────────────┐
@@ -54,6 +37,21 @@ Drizzle writes `BEGIN`, every statement and `COMMIT` to the connection without w
 ```
 
 If the `INSERT` fails, PostgreSQL doesn’t run the statements after it and turns `COMMIT` into a rollback, so the stock update is undone too. `db.batch()` then rejects with the error.
+
+```ts
+const sku = 'usb-c-cable';
+const quantity = 20;
+
+const response = await db.batch([
+  db.update(products)
+    .set({ stock: sql\`${products.stock} + ${quantity}\` })
+    .where(eq(products.sku, sku))
+    .returning({ stock: products.stock }),
+  db.insert(stockReceipts).values({ id: 'receipt-1042', sku, quantity }),
+]);
+
+console.log(response[0]); // [{ stock: 20 }] if the product started at zero
+```
 
 ## Transaction options
 
