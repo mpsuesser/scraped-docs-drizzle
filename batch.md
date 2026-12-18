@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/batch
 title: "Batch"
 description: ""
-access_date: 2026-12-18T11:06:12.028Z
-current_date: 2026-12-18T11:06:12.028Z
+access_date: 2026-12-18T11:20:50.315Z
+current_date: 2026-12-18T11:20:50.315Z
 ---
 
 ## .batch()
@@ -15,21 +15,19 @@ How a batch runs over the wire
 Drizzle wraps statements with `BEGIN` and `COMMIT` and pipelines them via 1 database roundtrip.
 
 ```plaintext
-┌──────────────────────────┐
-│ ~ db.batch([...])        │
-└─┬────────────────────────┘
-  │                                                ┌──────────────────────┐
-  └ Pipeline in one round trip:                    │                      │
-      BEGIN                                   ---> │                      │
-      UPDATE "products" SET ...               ---> │                      │
-      INSERT INTO "stock_receipts" ...        ---> │       DATABASE       │
-      COMMIT                                  ---> │                      │
-                                                   │                      │
-  ┌ Results in input order                 <------ │                      │
-  │                                                │                      │
-  │                                                └──────────────────────┘
-  v
-  response
+One at a time: 4 round trips          db.batch(): 1 round trip
+
+app                     database      app                     database
+ │ ── BEGIN ────────────────> │        │ BEGIN      ──┬───────────> │
+ │ <─────────────────── ok ── │        │ UPDATE ... ──┤             │
+ │ ── UPDATE ... ───────────> │        │ INSERT ... ──┤             │
+ │ <─────────────────── ok ── │        │ COMMIT     ──┘             │
+ │ ── INSERT ... ───────────> │        │ <──────────── 4 replies ── │
+ │ <─────────────────── ok ── │        v
+ │ ── COMMIT ───────────────> │       response
+ │ <─────────────────── ok ── │
+ v
+response
 ```
 
 If the `INSERT` fails, PostgreSQL doesn’t run the statements after it and turns `COMMIT` into a rollback, so the stock update is undone too. `db.batch()` then rejects with the error.
@@ -59,7 +57,7 @@ Pass transaction options as the second argument. Options you leave out use the s
 
 | Option | Values | Description |
 | --- | --- | --- |
-| `isolation` | `'read uncommitted'`, `'read committed'`, `'repeatable read'`, `'serializable'` | Which changes from other transactions each query can see. PostgreSQL’s default is `read committed`. [Isolation levels](https://www.postgresql.org/docs/current/transaction-iso.html) |
+| `isolation` | `read uncommitted`   `read committed`   `repeatable read`   `serializable` | Which changes from other transactions each query can see. PostgreSQL’s default is `read committed`. [Isolation levels](https://www.postgresql.org/docs/current/transaction-iso.html) |
 | `readOnly` | `boolean` | Run a read-only transaction. |
 | `deferrable` | `boolean` | In a read-only `serializable` transaction, wait for a safe snapshot. |
 | `snapshot` | `string` | Import a snapshot exported by another transaction that is still open, for example with `pg_export_snapshot()`. Requires `isolation: 'repeatable read'` or `'serializable'`. [Transaction options](https://www.postgresql.org/docs/current/sql-set-transaction.html) |

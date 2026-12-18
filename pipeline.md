@@ -2,13 +2,31 @@
 url: https://orm.drizzle.team/docs/pipeline
 title: "Pipeline"
 description: ""
-access_date: 2026-12-18T11:06:12.028Z
-current_date: 2026-12-18T11:06:12.028Z
+access_date: 2026-12-18T11:20:50.315Z
+current_date: 2026-12-18T11:20:50.315Z
 ---
 
 ## .pipeline()
 
 `drizzle-orm/postgres` drivers let you explicitly pipeline several SQL statements over one database round trip.
+
+How a pipeline runs over the wire
+
+Drizzle sends all statements without waiting for each reply, via 1 database roundtrip. Each statement runs in its own transaction.
+
+```plaintext
+One at a time: 2 round trips          db.pipeline(): 1 round trip
+
+app                     database      app                     database
+ │ ── UPDATE ... usb-c ─────> │        │ UPDATE ... usb-c ──┬─────> │
+ │ <─────────────────── ok ── │        │ UPDATE ... hdmi  ──┘       │
+ │ ── UPDATE ... hdmi ──────> │        │ <──────────── 2 results ── │
+ │ <─────────────────── ok ── │        v
+ v                                    [usb, hdmi]
+response
+```
+
+If the `hdmi-cable` update fails, the `usb-c-cable` update stays committed.
 
 ```ts
 import { drizzle } from 'drizzle-orm/postgres';
