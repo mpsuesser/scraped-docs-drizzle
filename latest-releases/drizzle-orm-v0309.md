@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v0309
 title: "Drizzle Orm V0309"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## DrizzleORM v0.30.9 release
@@ -37,4 +37,4 @@ Read more about `.onConflictDoUpdate()` method [here](../insert.md#on-conflict-d
 
 - Fixed migrator in AWS Data API
 
-To get started with Drizzle and AWS Data API follow the [documentation](../get-started-postgresql.md#aws-data-api).
+To get started with Drizzle and AWS Data API follow the [documentation](../connect-aws-data-api-pg.md).

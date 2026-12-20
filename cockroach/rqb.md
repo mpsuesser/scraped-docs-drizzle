@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/cockroach/rqb
 title: "Rqb"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## Drizzle Queries
@@ -244,7 +244,7 @@ const res: {
 
 ### Nested partial fields select
 
-Just like with **[`partial select`](#partial-select)**, you can include or exclude columns of nested relations:
+Just like with **[`partial select`](#partial-fields-select)**, you can include or exclude columns of nested relations:
 
 ```typescript
 const posts = await db._query.posts.findMany({

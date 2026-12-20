@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/cockroach/guides/point-datatype-psql
 title: "Point Datatype Psql"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## Point datatype in PostgreSQL
@@ -12,7 +12,7 @@ This guide assumes familiarity with:
 
 - Get started with [PostgreSQL](../../get-started-postgresql.md)
 - [Point datatype](../../column-types.md#point)
-- [Filtering in select statement](../../select.md#filtering)
+- [Filtering in select statement](../../select.md#filters)
 - [sql operator](../../sql.md)
 
 PostgreSQL has a special datatype to store geometric data called `point`. It is used to represent a point in a two-dimensional space. The point datatype is represented as a pair of `(x, y)` coordinates. The point expects to receive longitude first, followed by latitude.

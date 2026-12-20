@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/sqlite/connect-react-native-sqlite
 title: "Connect React Native Sqlite"
 description: ""
-access_date: 2026-11-21T11:11:39.779Z
-current_date: 2026-11-21T11:11:39.779Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 [v1.0](https://orm.drizzle.team/roadmap)
@@ -55,5 +55,5 @@ deal
 
 ## Drizzle <> React Native SQLite
 
-Please use [`Expo SQLite`](#expo-sqlite) to run Drizzle ORM with React Native apps.  
+Please use [`Expo SQLite`](connect-expo-sqlite.md) to run Drizzle ORM with React Native apps.  
 The only [popular library](https://github.com/andpor/react-native-sqlite-storage) we’ve found does not support new Hermes JavaScript runtime, which is a standard out of the box runtime for React Native and Expo now.

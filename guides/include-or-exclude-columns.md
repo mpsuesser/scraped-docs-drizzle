@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/guides/include-or-exclude-columns
 title: "Include Or Exclude Columns"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## Include or Exclude Columns in Query
@@ -22,7 +22,7 @@ This guide assumes familiarity with:
 
 - Get started with [PostgreSQL](../get-started-postgresql.md), [MySQL](../mysql/get-started-mysql.md), [SQLite](../sqlite/get-started-sqlite.md), [MSSQL](../mssql/get-started-mssql.md) and [Cockroach](../cockroach/get-started-cockroach.md)
 - [Select statement](../select.md)
-- [Get typed table columns](../goodies.md#get-typed-table-columns)
+- [Get typed table columns](../goodies.md#get-typed-columns)
 - [Joins](../joins.md)
 - [Relational queries](../rqb.md)
 - [Partial select with relational queries](../rqb.md#partial-fields-select)

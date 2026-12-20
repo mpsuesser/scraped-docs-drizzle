@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v0286
 title: "Drizzle Orm V0286"
 description: ""
-access_date: 2026-12-17T18:26:47.512Z
-current_date: 2026-12-17T18:26:47.512Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## DrizzleORM v0.28.6 release
@@ -79,7 +79,7 @@ More usage examples here: [integration-tests/tests/libsql-batch.test.ts](https:/
 
 ### 🎉 Add json mode for text in SQLite
 
-Read more in [docs](../get-started-postgresql.md#http-proxy)
+Read more in [docs](../connect-drizzle-proxy.md)
 
 ```ts
 const test = sqliteTable('test', {
@@ -97,7 +97,7 @@ const query = db.query.usersTable.findFirst().toSQL();
 
 List of operators and usage examples `arrayContains`, `arrayContained`, `arrayOverlaps`
 
-Read more in [docs](../get-started-postgresql.md#http-proxy)
+Read more in [docs](../connect-drizzle-proxy.md)
 
 ```ts
 const contains = await db.select({ id: posts.id }).from(posts)

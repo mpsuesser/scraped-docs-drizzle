@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/mysql/tutorials/railway-postgres-tailscale-legacy
 title: "Railway Postgres Tailscale Legacy"
 description: ""
-access_date: 2026-12-17T17:47:51.826Z
-current_date: 2026-12-17T17:47:51.826Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## Connect Drizzle Kit to a private Railway database with Tailscale \[OUTDATED\]
@@ -166,7 +166,7 @@ npx drizzle-kit generate
 npx drizzle-kit migrate
 ```
 
-For rapid prototyping you can push the schema directly with [drizzle-kit push](../../kit-overview.md#prototyping-with-db-push). For production deployments, prefer the `generate` and `migrate` workflow, so you keep a versioned history of schema changes. See the [Drizzle migrations fundamentals](../../migrations.md) page for details.
+For rapid prototyping you can push the schema directly with [drizzle-kit push](../../drizzle-kit-push.md). For production deployments, prefer the `generate` and `migrate` workflow, so you keep a versioned history of schema changes. See the [Drizzle migrations fundamentals](../../migrations.md) page for details.
 
 #### Check the result
 

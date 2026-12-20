@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v0302
 title: "Drizzle Orm V0302"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## DrizzleORM v0.30.2 release
@@ -14,10 +14,10 @@ LibSQL migrations have been updated to utilize batch execution instead of transa
 
 > A batch consists of multiple SQL statements executed sequentially within an implicit transaction. The backend handles the transaction: success commits all changes, while any failure results in a full rollback with no modifications.
 
-To get started with Turso and Drizzle follow the [documentation](../sqlite/get-started-sqlite.md#turso)
+To get started with Turso and Drizzle follow the [documentation](../sqlite/connect-turso.md)
 
 ## Fixes
 
 - \[Sqlite\] Fix findFirst query for bun:sqlite ([#1885](https://github.com/drizzle-team/drizzle-orm/pull/1885))
 
-To get started with Bun SQLite and Drizzle follow the [documentation](../sqlite/get-started-sqlite.md#bun-sqlite)
+To get started with Bun SQLite and Drizzle follow the [documentation](../sqlite/connect-bun-sqlite.md)

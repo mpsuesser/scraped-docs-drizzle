@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/singlestore/guides/d1-http-with-drizzle-kit
 title: "D1 Http With Drizzle Kit"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## Cloudflare D1 HTTP API with Drizzle Kit
@@ -11,7 +11,7 @@ current_date: 2026-08-03T19:43:09.006Z
 This guide assumes familiarity with:
 
 - [Drizzle Kit](../../kit-overview.md)
-- [Drizzle Studio](../../kit-overview.md#drizzle-studio)
+- [Drizzle Studio](https://orm.drizzle.team/drizzle-studio/overview)
 - [Drizzle Chrome Extension](https://chromewebstore.google.com/detail/drizzle-studio/mjkojjodijpaneehkgmeckeljgkimnmd)
 - You should have installed `drizzle-kit@0.21.3` or higher
 - You should have [Cloudflare account](https://dash.cloudflare.com/login), deployed [D1 database](https://developers.cloudflare.com/d1/) and token with D1 edit permissions

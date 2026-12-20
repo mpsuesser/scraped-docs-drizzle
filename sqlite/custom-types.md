@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/sqlite/custom-types
 title: "Custom Types"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## Custom types
@@ -233,7 +233,7 @@ export interface CustomTypeParams<T extends CustomTypeValues> {
      *
      * Defaults to {@link fromDriver} function
      * @example
-     * For example, when querying blob column via [RQB](../rqb.md) or [JSON functions](https://orm.drizzle.team/docs/json-functions), the result field will be returned as it's hex string representation, as opposed to Buffer from regular query
+     * For example, when querying blob column via [RQB](../rqb.md) or JSON functions, the result field will be returned as it's hex string representation, as opposed to Buffer from regular query
      * To handle that, we need a separate function to handle such field's mapping:
      * \`\`\`
      * fromJson(value: string): Buffer {
@@ -257,7 +257,7 @@ export interface CustomTypeParams<T extends CustomTypeValues> {
     fromJson?: (value: T['jsonData']) => T['data'];
 
     /**
-     * Optional selection modifier function, that is used for modifying selection of column inside [JSON functions](https://orm.drizzle.team/docs/json-functions)
+     * Optional selection modifier function, that is used for modifying selection of column inside JSON functions
      *
      * Additional mapping that could be required for such scenarios can be handled using {@link fromJson} function
      *

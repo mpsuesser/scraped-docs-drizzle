@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v0306
 title: "Drizzle Orm V0306"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## DrizzleORM v0.30.6 release
@@ -18,7 +18,7 @@ It can be used as an ephemeral in-memory database, or with persistence either to
 
 Unlike previous “Postgres in the browser” projects, PGlite does not use a Linux virtual machine - it is simply Postgres in WASM.
 
-Read get started with Drizzle and PGlite guide [here](../get-started-postgresql.md#pglite).
+Read get started with Drizzle and PGlite guide [here](../connect-pglite.md).
 
 Usage Example
 

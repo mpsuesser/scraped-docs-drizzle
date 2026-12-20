@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/mysql/tutorials/drizzle-with-vercel
 title: "Drizzle With Vercel"
 description: ""
-access_date: 2026-11-18T08:29:58.297Z
-current_date: 2026-11-18T08:29:58.297Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## Drizzle with Postgres on Vercel
@@ -166,7 +166,7 @@ Run migrations:
 npx drizzle-kit migrate
 ```
 
-Alternatively, you can push changes directly to the database using [Drizzle kit push command](../../kit-overview.md#prototyping-with-db-push):
+Alternatively, you can push changes directly to the database using [Drizzle kit push command](../../drizzle-kit-push.md):
 
 ```bash
 npx drizzle-kit push

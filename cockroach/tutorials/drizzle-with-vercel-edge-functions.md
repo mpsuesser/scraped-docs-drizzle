@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/cockroach/tutorials/drizzle-with-vercel-edge-functions
 title: "Drizzle With Vercel Edge Functions"
 description: ""
-access_date: 2026-11-18T08:29:58.297Z
-current_date: 2026-11-18T08:29:58.297Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## Drizzle with Vercel Edge Functions
@@ -36,10 +36,10 @@ When using Drizzle ORM with Vercel Edge functions you have to use edge-compatibl
 
 You can choose one of these drivers according to your database dialect:
 
-- [Neon serverless driver](../../get-started-postgresql.md#neon) allows you to query your Neon Postgres databases from serverless and edge environments over HTTP or WebSockets in place of TCP. We recommend using this driver for connecting to `Neon Postgres`.
+- [Neon serverless driver](../../connect-neon.md) allows you to query your Neon Postgres databases from serverless and edge environments over HTTP or WebSockets in place of TCP. We recommend using this driver for connecting to `Neon Postgres`.
 - For Postgres provisioned through Vercel Marketplace, use the driver for the selected provider. The [Neon integration](https://vercel.com/marketplace/neon) uses the Neon serverless driver shown below.
-- [PlanetScale serverless driver](../../mysql/get-started-mysql.md#planetscale) allows you access any `MySQL` client and execute queries over an HTTP connection, which is generally not blocked by cloud providers.
-- [libSQL client](../../sqlite/get-started-sqlite.md#turso) allows you to access [Turso](https://docs.turso.tech/introduction) database.
+- [PlanetScale serverless driver](../../mysql/connect-planetscale.md) allows you access any `MySQL` client and execute queries over an HTTP connection, which is generally not blocked by cloud providers.
+- [libSQL client](../../sqlite/connect-turso.md) allows you to access [Turso](https://docs.turso.tech/introduction) database.
 - Navigate directly to the [Neon Postgres](../../tutorials/drizzle-with-vercel-edge-functions.md#neon-postgres) section.
 - Navigate directly to the [Vercel Postgres](../../tutorials/drizzle-with-vercel-edge-functions.md#vercel-postgres) section.
 - Navigate directly to the [PlanetScale](../../tutorials/drizzle-with-vercel-edge-functions.md#planetscale) section.
@@ -127,7 +127,7 @@ Run migrations:
 npx drizzle-kit migrate
 ```
 
-Alternatively, you can push changes directly to the database using [Drizzle kit push command](../../kit-overview.md#prototyping-with-db-push):
+Alternatively, you can push changes directly to the database using [Drizzle kit push command](../../drizzle-kit-push.md):
 
 ```bash
 npx drizzle-kit push
@@ -294,7 +294,7 @@ Run migrations:
 npx drizzle-kit migrate
 ```
 
-Alternatively, you can push changes directly to the database using [Drizzle kit push command](../../kit-overview.md#prototyping-with-db-push):
+Alternatively, you can push changes directly to the database using [Drizzle kit push command](../../drizzle-kit-push.md):
 
 ```bash
 npx drizzle-kit push
@@ -374,7 +374,7 @@ Finally, you can use URL of the deployed project and navigate to the route you c
 
 ### Turso
 
-You can check [quickstart guide](../../sqlite/get-started-sqlite.md#turso) or [tutorial](../../tutorials/drizzle-with-turso.md) for Drizzle with Turso in the documentation.
+You can check [quickstart guide](../../sqlite/connect-turso.md) or [tutorial](../../tutorials/drizzle-with-turso.md) for Drizzle with Turso in the documentation.
 
 #### Install the @libsql/client driver
 
@@ -454,7 +454,7 @@ Run migrations:
 npx drizzle-kit migrate
 ```
 
-Alternatively, you can push changes directly to the database using [Drizzle kit push command](../../kit-overview.md#prototyping-with-db-push):
+Alternatively, you can push changes directly to the database using [Drizzle kit push command](../../drizzle-kit-push.md):
 
 ```bash
 npx drizzle-kit push

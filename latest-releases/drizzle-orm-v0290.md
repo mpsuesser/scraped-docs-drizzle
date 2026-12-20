@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v0290
 title: "Drizzle Orm V0290"
 description: ""
-access_date: 2026-12-17T18:26:47.512Z
-current_date: 2026-12-17T18:26:47.512Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## DrizzleORM v0.29.0 release
@@ -209,7 +209,7 @@ async function main() {
 }
 ```
 
-Read more in [docs](../mysql/get-started-mysql.md#http-proxy)
+Read more in [docs](../mysql/connect-drizzle-proxy.md)
 
 ### 🎉 New PostgreSQL Proxy Driver
 
@@ -253,7 +253,7 @@ async function main() {
 }
 ```
 
-Read more in [docs](../get-started-postgresql.md#http-proxy)
+Read more in [docs](../connect-drizzle-proxy.md)
 
 ### 🎉 D1 Batch API support
 

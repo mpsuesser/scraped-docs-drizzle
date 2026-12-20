@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v0292
 title: "Drizzle Orm V0292"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## DrizzleORM v0.29.2 release
@@ -33,7 +33,7 @@ For more info you can check [docs](../eslint-plugin.md)
 
 **🎉 Expo SQLite Driver is available**
 
-For starting with [Expo SQLite Driver](../sqlite/get-started-sqlite.md#expo-sqlite), you need to install `expo-sqlite` and `drizzle-orm` packages.
+For starting with [Expo SQLite Driver](../sqlite/connect-expo-sqlite.md), you need to install `expo-sqlite` and `drizzle-orm` packages.
 
 ```bash
 npm install drizzle-orm expo-sqlite@next

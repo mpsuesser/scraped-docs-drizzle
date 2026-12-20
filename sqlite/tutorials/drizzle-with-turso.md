@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/sqlite/tutorials/drizzle-with-turso
 title: "Drizzle With Turso"
 description: ""
-access_date: 2026-11-17T09:48:18.024Z
-current_date: 2026-11-17T09:48:18.024Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## Drizzle with Turso
@@ -201,7 +201,7 @@ Run migrations:
 npx drizzle-kit migrate
 ```
 
-Alternatively, you can push changes directly to the database using [Drizzle kit push command](../../kit-overview.md#prototyping-with-db-push):
+Alternatively, you can push changes directly to the database using [Drizzle kit push command](../../drizzle-kit-push.md):
 
 ```bash
 npx drizzle-kit push

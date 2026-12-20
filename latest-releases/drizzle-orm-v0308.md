@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v0308
 title: "Drizzle Orm V0308"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## DrizzleORM v0.30.8 release
@@ -24,7 +24,7 @@ Learn more about Postgres [schemas](../schemas.md) and [enums](../column-types.m
 
 - Changed D1 `migrate()` function to use batch API ([#2137](https://github.com/drizzle-team/drizzle-orm/pull/2137))
 
-To get started with Drizzle and D1 follow the [documentation](../sqlite/get-started-sqlite.md#cloudflare-d1).
+To get started with Drizzle and D1 follow the [documentation](../sqlite/connect-cloudflare-d1.md).
 
 - Split `where` clause in Postgres `.onConflictDoUpdate` method into `setWhere` and `targetWhere` clauses, to support both `where` cases in `on conflict ...` clause (fixes [#1628](https://github.com/drizzle-team/drizzle-orm/issues/1628), [#1302](https://github.com/drizzle-team/drizzle-orm/issues/1302) via [#2056](https://github.com/drizzle-team/drizzle-orm/pull/2056)).
 ```ts
@@ -54,4 +54,4 @@ Learn more about `.onConflictDoNothing` method [here](../insert.md#on-conflict-d
 - Fixed multiple issues with AWS Data API driver (fixes [#1931](https://github.com/drizzle-team/drizzle-orm/pull/1931), [#1932](https://github.com/drizzle-team/drizzle-orm/issues/1932), [#1934](https://github.com/drizzle-team/drizzle-orm/issues/1934), [#1936](https://github.com/drizzle-team/drizzle-orm/issues/1936) via [#2119](https://github.com/drizzle-team/drizzle-orm/pull/2119))
 - Fix inserting and updating array values in AWS Data API (fixes [#1912](https://github.com/drizzle-team/drizzle-orm/issues/1912) via [#1911](https://github.com/drizzle-team/drizzle-orm/pull/1911))
 
-To get started with Drizzle and AWS Data API follow the [documentation](../get-started-postgresql.md#aws-data-api).
+To get started with Drizzle and AWS Data API follow the [documentation](../connect-aws-data-api-pg.md).

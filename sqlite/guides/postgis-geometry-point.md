@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/sqlite/guides/postgis-geometry-point
 title: "Postgis Geometry Point"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## PostGIS geometry point
@@ -13,7 +13,7 @@ This guide assumes familiarity with:
 - Get started with [PostgreSQL](../../get-started-postgresql.md)
 - [Postgis extension](../../extensions.md#postgis)
 - [Indexes](../../indexes-constraints.md#indexes)
-- [Filtering in select statement](../../select.md#filtering)
+- [Filtering in select statement](../../select.md#filters)
 
 `PostGIS` extends the capabilities of the PostgreSQL relational database by adding support for storing, indexing, and querying geospatial data.
 

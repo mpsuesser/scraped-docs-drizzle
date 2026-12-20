@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v0307
 title: "Drizzle Orm V0307"
 description: ""
-access_date: 2026-11-21T11:11:39.779Z
-current_date: 2026-11-21T11:11:39.779Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 [v1.0](https://orm.drizzle.team/roadmap)
@@ -59,8 +59,8 @@ deal
 
 - Add mappings for `@vercel/postgres` package
 
-Read more about Vercel Postgres [here](https://vercel.com/docs/storage/vercel-postgres). To get started with Drizzle and Vercel Postgres follow the [documentation](../get-started-postgresql.md#vercel-postgres).
+Read more about Vercel Postgres [here](https://vercel.com/docs/storage/vercel-postgres). To get started with Drizzle and Vercel Postgres follow the [documentation](../connect-vercel-postgres.md).
 
 - Fix interval mapping for `neon` drivers - [#1542](https://github.com/drizzle-team/drizzle-orm/issues/1542)
 
-Read more about Neon [here](https://neon.tech/). To get started with Drizzle and Neon follow the [documentation](../get-started-postgresql.md#neon).
+Read more about Neon [here](https://neon.tech/). To get started with Drizzle and Neon follow the [documentation](../connect-neon.md).

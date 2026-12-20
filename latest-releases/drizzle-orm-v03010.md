@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v03010
 title: "Drizzle Orm V03010"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## DrizzleORM v0.30.10 release
@@ -27,4 +27,4 @@ async function someFunction(views = 0) {
 
 - Fixed internal mappings for sessions `.all`, `.values`, `.execute` functions in AWS DataAPI
 
-Read get started guide with AWS DataAPI in the [documentation](../get-started-postgresql.md#aws-data-api).
+Read get started guide with AWS DataAPI in the [documentation](../connect-aws-data-api-pg.md).

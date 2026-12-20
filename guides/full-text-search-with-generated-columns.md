@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/guides/full-text-search-with-generated-columns
 title: "Full Text Search With Generated Columns"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## Full-text search with Generated Columns
@@ -14,7 +14,7 @@ This guide assumes familiarity with:
 - [Select statement](../select.md)
 - [Indexes](../indexes-constraints.md#indexes)
 - [sql operator](../sql.md)
-- [Full-text search](https://orm.drizzle.team/learn/guides/postgresql-full-text-search)
+- [Full-text search](postgresql-full-text-search.md)
 - [Generated columns](../generated-columns.md)
 
 This guide demonstrates how to implement full-text search in PostgreSQL with Drizzle and generated columns. A generated column is a special column that is always computed from other columns. It is useful because you don’t have to compute the value of the column every time you query the table:

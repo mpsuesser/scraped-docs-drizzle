@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/sqlite/tutorials/bun-railway-pg
 title: "Bun Railway Pg"
 description: ""
-access_date: 2026-12-17T17:47:51.826Z
-current_date: 2026-12-17T17:47:51.826Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## Drizzle with Bun and PostgreSQL on Railway
@@ -189,7 +189,7 @@ bunx drizzle-kit migrate
 
 In this tutorial, migrations are applied automatically on application startup using `migrate()` from `drizzle-orm/node-postgres/migrator`. You can also apply them manually with `drizzle-kit migrate` for local testing.
 
-Alternatively, you can push changes directly to the database using [Drizzle kit push command](../../kit-overview.md#prototyping-with-db-push):
+Alternatively, you can push changes directly to the database using [Drizzle kit push command](../../drizzle-kit-push.md):
 
 ```bash
 bunx drizzle-kit push

@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v0304
 title: "Drizzle Orm V0304"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## DrizzleORM v0.30.4 release
@@ -35,4 +35,4 @@ const result = await db.select().from(...);
 
 You can also connect to Xata using `pg` or `postgres.js` drivers
 
-To get started with Xata and Drizzle follow the [documentation](../get-started-postgresql.md#xata).
+To get started with Xata and Drizzle follow the [documentation](../connect-xata.md).

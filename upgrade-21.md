@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/upgrade-21
 title: "Upgrade 21"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## How to migrate to 0.21.0
@@ -111,7 +111,7 @@ Drizzle Kit won’t handle any schema changes for additional schemas/databases i
 
 Drizzle will now pull `relations` from the database by extracting foreign key information and translating it into a `relations` object. You can view the `relations.ts` file in the `out` folder after introspection is complete
 
-For more info about relations, please check [the docs](rqb.md#declaring-relations)
+For more info about relations, please check [the docs](relations.md)
 
 **🎉 Custom name for generated migrations**
 

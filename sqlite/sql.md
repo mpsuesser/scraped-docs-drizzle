@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/sqlite/sql
 title: "Sql"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T09:21:11.491Z
+current_date: 2026-12-20T09:21:11.491Z
 ---
 
 ## Magical sql operator 🪄
@@ -281,7 +281,7 @@ select * from "users" where "users"."id" = ?; --> [ 12 ]
 
 You can use the sql functionality in partial select queries as well. Partial select queries allow you to retrieve specific fields or columns from a table rather than fetching the entire row.
 
-For more detailed information about partial select queries, you can refer to the Core API documentation available at **[Core API docs](select.md#basic-and-partial-select)**.
+For more detailed information about partial select queries, you can refer to the Core API documentation available at **[Core API docs](select.md#partial-select)**.
 
 **Select different custom fields from table**
 
