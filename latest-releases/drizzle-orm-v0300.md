@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v0300
 title: "Drizzle Orm V0300"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T11:13:22.672Z
+current_date: 2026-12-20T11:13:22.672Z
 ---
 
 ## DrizzleORM v0.30.0 release
@@ -35,7 +35,7 @@ Ideally, as is the case with almost all other drivers, we should have the possib
 
 If we’ve overlooked this capability and it is already available with \`postgres.js“, please ping us in our Discord!
 
-A few more references for timestamps without and with timezones can be found in our [docs](../column-types.md#timestamp)
+A few more references for timestamps without and with timezones can be found in our [docs](http://orm.drizzle.team/docs/column-types#timestamp)
 
 Check docs for getting started with `postgres.js` driver and Drizzle [here](../get-started-postgresql.md#postgresjs)
 

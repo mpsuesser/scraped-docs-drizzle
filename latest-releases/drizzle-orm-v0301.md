@@ -2,8 +2,8 @@
 url: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v0301
 title: "Drizzle Orm V0301"
 description: ""
-access_date: 2026-08-03T19:43:09.006Z
-current_date: 2026-08-03T19:43:09.006Z
+access_date: 2026-12-20T11:13:22.672Z
+current_date: 2026-12-20T11:13:22.672Z
 ---
 
 ## DrizzleORM v0.30.1 release
@@ -27,7 +27,7 @@ const db = drizzle(opsqlite);
 await db.select().from(users);
 ```
 
-For more usage and setup details, please check our [op-sqlite docs](../sqlite/get-started-sqlite.md#op-sqlite)
+For more usage and setup details, please check our [op-sqlite docs](http://orm.drizzle.team/docs/sqlite/get-started-sqlite#op-sqlite)
 
 ## Fixes
 
